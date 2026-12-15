@@ -38,25 +38,39 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      width: 82%;
-      max-width: 340px;
+      width: 90%;
+      max-width: 380px;
     }
     .btn-start {
+      position: relative;
       width: 100%;
-      padding: 16px 20px;
+      height: 112px;
+      border: none;
+      background: transparent;
+      color: #fef08a;
       font-size: 16px;
       font-weight: 900;
       letter-spacing: 3px;
-      color: #fef08a;
-      background: linear-gradient(180deg, rgba(46, 16, 101, 0.92) 0%, rgba(15, 7, 34, 0.96) 100%);
-      border: 2px solid #f59e0b;
-      border-radius: 10px;
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.55), inset 0 0 12px rgba(168, 85, 247, 0.5);
+      text-shadow: 0 2px 6px #000, 0 0 12px rgba(245, 158, 11, 0.8);
       text-transform: uppercase;
       cursor: pointer;
-      animation: pulseGlow 2.4s infinite ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 10px;
     }
-    .btn-start:active { transform: scale(0.97); }
+    .btn-start::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./btn-iniciar.jpg') no-repeat center center;
+      background-size: contain;
+      mix-blend-mode: lighten;
+      z-index: -1;
+      filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.55));
+    }
+    .btn-start:active { transform: scale(0.96); }
+
     .version-tag {
       margin-top: 12px;
       font-size: 11px;

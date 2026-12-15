@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -19,7 +20,6 @@
       height: 100%;
       background: #07050d url('./capa.jpg') no-repeat center center;
       background-size: 100% 100%;
-
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -54,14 +54,14 @@
       box-shadow: 0 0 22px rgba(245, 158, 11, 0.55), inset 0 0 12px rgba(168, 85, 247, 0.5);
       text-transform: uppercase;
       cursor: pointer;
-      animation: pulseGlow 2.2s infinite ease-in-out;
+      animation: pulseGlow 2.4s infinite ease-in-out;
     }
     .btn-start:active { transform: scale(0.97); }
     .version-tag {
       margin-top: 12px;
       font-size: 11px;
       letter-spacing: 2px;
-      color: rgba(226, 232, 240, 0.65);
+      color: rgba(226, 232, 240, 0.7);
       text-shadow: 0 1px 4px #000;
     }
     @keyframes pulseGlow {
@@ -86,93 +86,91 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const sparks = Array.from({ length: 40 }, (_, i) => ({
+    const sparks = Array.from({ length: 38 }, (_, i) => ({
       x: Math.random() * c.width,
       y: Math.random() * c.height,
-      r: 1 + Math.random() * 2.2,
-      vy: -(0.35 + Math.random() * 0.85),
-      vx: (Math.random() - 0.5) * 0.45,
+      r: 1 + Math.random() * 2.1,
+      vy: -(0.3 + Math.random() * 0.75),
+      vx: (Math.random() - 0.5) * 0.4,
       gold: i % 2 === 0,
-      a: 0.3 + Math.random() * 0.7
+      a: 0.3 + Math.random() * 0.65
     }));
 
-    const dragons = [
-      { angle: 0.2, speed: 0.008, rx: 0.40, ry: 0.14, scale: 0.85, flapOffset: 0.0, tint: '#ef4444' },
-      { angle: 2.3, speed: 0.006, rx: 0.44, ry: 0.17, scale: 0.65, flapOffset: 2.1, tint: '#c084fc' },
-      { angle: 4.4, speed: 0.007, rx: 0.36, ry: 0.12, scale: 0.52, flapOffset: 4.2, tint: '#f59e0b' }
-    ];
+    function drawLogoEffects(t) {
+      const w = c.width;
+      const h = c.height;
 
-    function drawDragon(d, t) {
-      const cx = c.width * 0.5;
-      const cy = c.height * 0.26;
-      const x = cx + Math.cos(d.angle) * (c.width * d.rx);
-      const y = cy + Math.sin(d.angle) * (c.height * d.ry);
-      const nextX = cx + Math.cos(d.angle + 0.05) * (c.width * d.rx);
-      const nextY = cy + Math.sin(d.angle + 0.05) * (c.height * d.ry);
-      const heading = Math.atan2(nextY - y, nextX - x);
-      const depthScale = d.scale * (0.85 + 0.25 * Math.sin(d.angle));
-      const flap = Math.sin(t * 0.009 + d.flapOffset);
+      // 1. PULSO LENTO DA JOIA CENTRAL (posicionado exatamente no cristal da logo)
+      const gemX = w * 0.50;
+      const gemY = h * 0.415;
+      const slowPulse = 0.5 + 0.5 * Math.sin(t * 0.0014); // Ciclo bem lento (~4.5s)
+      const gemRadius = (w * 0.09) + slowPulse * (w * 0.055);
 
       ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(heading);
-      ctx.scale(depthScale, depthScale);
-
-      ctx.shadowColor = d.tint;
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = '#090512';
-      ctx.strokeStyle = d.tint;
-      ctx.lineWidth = 1.1;
-
-      // Cauda ondulante
-      const tailWave = Math.sin(t * 0.012 + d.flapOffset) * 8;
+      const gemGrad = ctx.createRadialGradient(gemX, gemY, 2, gemX, gemY, gemRadius);
+      gemGrad.addColorStop(0, `rgba(255, 225, 255, ${0.45 + slowPulse * 0.40})`);
+      gemGrad.addColorStop(0.35, `rgba(232, 121, 249, ${0.28 + slowPulse * 0.32})`);
+      gemGrad.addColorStop(0.7, `rgba(168, 85, 247, ${0.12 + slowPulse * 0.16})`);
+      gemGrad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = gemGrad;
       ctx.beginPath();
-      ctx.moveTo(-10, 0);
-      ctx.quadraticCurveTo(-26, tailWave, -40, tailWave * 0.5);
-      ctx.lineTo(-34, tailWave * 0.5 + 3);
-      ctx.quadraticCurveTo(-22, tailWave + 2, -10, 2);
-      ctx.closePath();
+      ctx.arc(gemX, gemY, gemRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Asa esquerda (superior no eixo local)
-      const wingSpan = 26 + flap * 10;
-      const wingTipX = -6 - flap * 6;
-      ctx.beginPath();
-      ctx.moveTo(4, -2);
-      ctx.quadraticCurveTo(8, -wingSpan * 0.6, wingTipX, -wingSpan);
-      ctx.quadraticCurveTo(-8, -wingSpan * 0.55, -12, -2);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      // Raios finos cruzando o cristal no pico do pulso
+      if (slowPulse > 0.35) {
+        const rayAlpha = (slowPulse - 0.35) * 0.65;
+        const rayLen = w * (0.06 + slowPulse * 0.05);
+        ctx.strokeStyle = `rgba(253, 230, 255, ${rayAlpha})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(gemX - rayLen, gemY);
+        ctx.lineTo(gemX + rayLen, gemY);
+        ctx.moveTo(gemX, gemY - rayLen * 1.2);
+        ctx.lineTo(gemX, gemY + rayLen * 1.2);
+        ctx.stroke();
+      }
+      ctx.restore();
 
-      // Asa direita (inferior no eixo local)
-      ctx.beginPath();
-      ctx.moveTo(4, 2);
-      ctx.quadraticCurveTo(8, wingSpan * 0.6, wingTipX, wingSpan);
-      ctx.quadraticCurveTo(-8, wingSpan * 0.55, -12, 2);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      // 2. MOVIMENTO SUAVE DE ENERGIA NAS DUAS ASAS
+      const wingWave = Math.sin(t * 0.0022);
+      const wingBreath = 0.5 + 0.5 * wingWave;
 
-      // Corpo e pescoço
+      // Asa Esquerda (Serafim / Luz Dourada)
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const leftX = w * (0.26 + wingWave * 0.015);
+      const leftY = h * (0.425 - wingWave * 0.012);
+      ctx.translate(leftX, leftY);
+      ctx.rotate(-0.38 + wingWave * 0.05);
+      const leftGrad = ctx.createRadialGradient(0, 0, 5, 0, 0, w * 0.24);
+      leftGrad.addColorStop(0, `rgba(254, 240, 138, ${0.22 + wingBreath * 0.24})`);
+      leftGrad.addColorStop(0.55, `rgba(245, 158, 11, ${0.12 + wingBreath * 0.14})`);
+      leftGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = leftGrad;
+      ctx.scale(1.4, 0.65);
       ctx.beginPath();
-      ctx.ellipse(0, 0, 13, 4.2, 0, 0, Math.PI * 2);
+      ctx.arc(0, 0, w * 0.22, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
 
-      // Cabeça e chifres
+      // Asa Direita (Sombria / Aura Roxa-Carmesim)
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const rightX = w * (0.74 - wingWave * 0.015);
+      const rightY = h * (0.425 - wingWave * 0.012);
+      ctx.translate(rightX, rightY);
+      ctx.rotate(0.38 - wingWave * 0.05);
+      const rightGrad = ctx.createRadialGradient(0, 0, 5, 0, 0, w * 0.24);
+      rightGrad.addColorStop(0, `rgba(220, 38, 38, ${0.20 + wingBreath * 0.22})`);
+      rightGrad.addColorStop(0.55, `rgba(147, 51, 234, ${0.14 + wingBreath * 0.16})`);
+      rightGrad.addColorStop(1, 'rgba(147, 51, 234, 0)');
+      ctx.fillStyle = rightGrad;
+      ctx.scale(1.4, 0.65);
       ctx.beginPath();
-      ctx.moveTo(11, -3);
-      ctx.lineTo(22, 0);
-      ctx.lineTo(11, 3);
-      ctx.closePath();
+      ctx.arc(0, 0, w * 0.22, 0, Math.PI * 2);
       ctx.fill();
-
-      // Olho brilhante
-      ctx.fillStyle = d.tint;
-      ctx.beginPath();
-      ctx.arc(16, -1, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-
       ctx.restore();
     }
 
@@ -189,19 +187,14 @@
         ctx.fill();
       }
 
-      for (const d of dragons) {
-        d.angle += d.speed;
-        drawDragon(d, t);
-      }
-
+      drawLogoEffects(t);
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
 
     function entrarNoJogo() {
-      alert('Tela Inicial pronta! Próximo passo: Tela de Seleção das 4 Classes com suas artes reais.');
+      alert('Tela Inicial aprovada! Próximo passo: Tela de Seleção das 4 Classes com suas artes reais.');
     }
   </script>
 </body>
 </html>
-

@@ -309,4 +309,61 @@
     let classeAtual = 0;
 
     const CLASSES = [
-  
+        { name: 'Abyssal Knight', evo: 'Evolução: Chaos Knight', str: 28, agi: 20, vit: 25, ene: 10, img: 'knight.png', icon: '⚔️', locked: false, desc: 'Guerreiro implacável de combate corpo a corpo, mestre em golpes giratórios e armaduras pesadas.' },
+      { name: 'Shadow Weaver', evo: 'Evolução: Soul Reaper', str: 12, agi: 18, vit: 15, ene: 35, img: 'weaver.png', icon: '🔮', locked: false, desc: 'Conjurador das artes sombrias e invocações espirituais que devastam hordas à distância.' },
+      { name: 'Sylvan Huntress', evo: 'Evolução: Seraphic Archer', str: 18, agi: 32, vit: 18, ene: 15, img: 'huntress.png', icon: '🏹', locked: false, desc: 'Guardiã élfica de precisão mortal, combinando disparos múltiplos com bênçãos celestiais.' },
+      { name: 'Dreadlord', evo: 'Classe Híbrida Lendária', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord.png', icon: '👑', locked: !dreadlordDesbloqueado, desc: 'Lorde híbrido que domina tanto a lâmina pesada quanto a magia abissal proibida.' }
+    ];
+
+    function selecionarClasse(idx, btn) {
+      classeAtual = idx;
+      document.querySelectorAll('.class-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const h = CLASSES[idx];
+      document.getElementById('heroName').textContent = h.name;
+      document.getElementById('heroEvo').textContent = h.evo;
+      document.getElementById('heroDesc').textContent = h.desc;
+      document.getElementById('heroStats').innerHTML =
+        `<div><span>FORÇA:</span> ${h.str}</div><div><span>AGILIDADE:</span> ${h.agi}</div>` +
+        `<div><span>VITALIDADE:</span> ${h.vit}</div><div><span>ENERGIA:</span> ${h.ene}</div>`;
+
+      const box = document.getElementById('portraitBox');
+      box.classList.toggle('locked', h.locked);
+
+      const notice = document.getElementById('secretNotice');
+      const enterBtn = document.getElementById('btnEnterWorld');
+
+      if (h.locked) {
+        notice.style.display = 'block';
+        enterBtn.classList.add('disabled');
+        enterBtn.textContent = '🔒 CLASSE BLOQUEADA';
+      } else {
+        notice.style.display = 'none';
+        enterBtn.classList.remove('disabled');
+        enterBtn.textContent = 'ENTRAR NO MUNDO';
+      }
+
+      const img = new Image();
+      img.onload = () => {
+        box.innerHTML = `<img src="${h.img}" alt="${h.name}">` +
+          (h.locked ? `<div class="lock-overlay">🔒<br>MISSÃO SECRETA</div>` : '');
+      };
+      img.onerror = () => {
+        box.innerHTML = `<div style="font-size:48px;">${h.locked ? '🔒' : h.icon}</div>` +
+          `<div style="position:absolute;bottom:8px;font-size:10px;color:#fde047;">Suba <b>${h.img}</b> no GitHub</div>`;
+      };
+      img.src = h.img;
+    }
+
+    function entrarNoMundo() {
+      const h = CLASSES[classeAtual];
+      if (h.locked) return;
+      alert(`Herói selecionado: ${h.name}!\nPróximo passo: Arena 2.5D com globos de Vida/Mana e monstros.`);
+    }
+
+    selecionarClasse(0);
+  </script>
+</body>
+</html>
+

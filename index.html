@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -11,12 +11,14 @@
       height: 100%;
       overflow: hidden;
       background: #07050d;
+      color: #f3e8ff;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
+
+    /* --- TELA 1: SPLASH SCREEN INICIAL --- */
     .splash-screen {
-      position: relative;
-      width: 100%;
-      height: 100%;
+      position: fixed;
+      inset: 0;
       background: #07050d url('./capa.jpg') no-repeat center center;
       background-size: 100% 100%;
       display: flex;
@@ -24,7 +26,10 @@
       justify-content: flex-end;
       align-items: center;
       padding-bottom: 12vh;
+      z-index: 10;
+      transition: opacity 0.45s ease;
     }
+    .splash-screen.hidden { opacity: 0; pointer-events: none; }
     canvas#fx {
       position: absolute;
       inset: 0;
@@ -66,15 +71,182 @@
       color: rgba(226, 232, 240, 0.7);
       text-shadow: 0 1px 4px #000;
     }
+
+    /* --- TELA 2: SELEÇÃO DE CLASSES --- */
+    .select-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 25%, #241142 0%, #090612 78%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 14px 20px;
+      z-index: 5;
+      overflow-y: auto;
+    }
+    .select-header { text-align: center; }
+    .select-header h2 {
+      font-size: 20px;
+      letter-spacing: 2.5px;
+      color: #fde047;
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+    }
+    .select-header p { font-size: 11px; color: #c084fc; letter-spacing: 1.5px; margin-top: 2px; }
+
+    .hero-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(16, 10, 30, 0.9);
+      border: 1.5px solid #7e22ce;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 0 24px rgba(126, 34, 206, 0.35);
+      text-align: center;
+    }
+    .portrait-box {
+      width: 165px;
+      height: 165px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      border: 2px solid #f59e0b;
+      background: radial-gradient(circle, #311068 0%, #090612 85%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .portrait-box img { width: 100%; height: 100%; object-fit: contain; transition: filter 0.3s; }
+    .portrait-box.locked img { filter: brightness(0.18) contrast(1.3); }
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 6, 18, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f87171;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .hero-name { font-size: 20px; font-weight: 900; color: #fde047; }
+    .hero-evo { font-size: 11px; color: #38bdf8; margin-bottom: 8px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      text-align: left;
+      margin-bottom: 8px;
+    }
+    .stats-grid span { color: #c084fc; font-weight: bold; }
+    .hero-desc { font-size: 12px; color: #cbd5e1; line-height: 1.4; }
+
+    .secret-notice {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      font-size: 11.5px;
+      line-height: 1.45;
+      text-align: left;
+      display: none;
+    }
+
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .class-tab {
+      background: #150c26;
+      border: 1px solid #4c1d95;
+      color: #cbd5e1;
+      padding: 10px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .class-tab.active {
+      border-color: #f59e0b;
+      background: #2e1065;
+      color: #fde047;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+    .class-tab.secret-tab { border-color: #7f1d1d; color: #fca5a5; }
+    .class-tab.secret-tab.active { border-color: #ef4444; background: #450a0a; color: #fef2f2; }
+
+    .btn-enter-world {
+      width: 100%;
+      max-width: 400px;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+    }
+    .btn-enter-world.disabled {
+      background: #27272a;
+      color: #71717a;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
-  <div class="splash-screen">
+
+  <!-- TELA 1: CAPA INICIAL -->
+  <div class="splash-screen" id="splashScreen">
     <canvas id="fx"></canvas>
     <div class="start-wrap">
-      <button class="btn-start" onclick="entrarNoJogo()">INICIAR JORNADA</button>
+      <button class="btn-start" onclick="abrirSelecao()">INICIAR JORNADA</button>
       <div class="version-tag">KUNDRA GAMES • v0.1</div>
     </div>
+  </div>
+
+  <!-- TELA 2: SELEÇÃO DE PERSONAGENS -->
+  <div class="select-screen" id="selectScreen">
+    <div class="select-header">
+      <h2>ESCOLHA SEU HERÓI</h2>
+      <p>SERAPHS &amp; SHADOWS</p>
+    </div>
+
+    <div class="hero-card">
+      <div class="portrait-box" id="portraitBox"></div>
+      <div class="hero-name" id="heroName">Abyssal Knight</div>
+      <div class="hero-evo" id="heroEvo">Evolução: Chaos Knight</div>
+      <div class="stats-grid" id="heroStats"></div>
+      <div class="hero-desc" id="heroDesc"></div>
+      <div class="secret-notice" id="secretNotice">
+        <strong>🔒 CLASSE SECRETA BLOQUEADA</strong><br>
+        Descubra a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para conquistar a Relíquia Suprema e despertar o <b>Dreadlord</b>!
+      </div>
+    </div>
+
+    <div class="tabs-row">
+      <button class="class-tab active" onclick="selecionarClasse(0, this)">Knight</button>
+      <button class="class-tab" onclick="selecionarClasse(1, this)">Weaver</button>
+      <button class="class-tab" onclick="selecionarClasse(2, this)">Huntress</button>
+      <button class="class-tab secret-tab" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
+    </div>
+
+    <button class="btn-enter-world" id="btnEnterWorld" onclick="entrarNoMundo()">ENTRAR NO MUNDO</button>
   </div>
 
   <script>
@@ -95,13 +267,10 @@
     }));
 
     function drawGemPulse(t) {
-      const w = c.width;
-      const h = c.height;
-      const gemX = w * 0.50;
-      const gemY = h * 0.415;
+      const w = c.width, h = c.height;
+      const gemX = w * 0.50, gemY = h * 0.415;
       const slowPulse = 0.5 + 0.5 * Math.sin(t * 0.0014);
       const gemRadius = (w * 0.085) + slowPulse * (w * 0.055);
-
       ctx.save();
       const gemGrad = ctx.createRadialGradient(gemX, gemY, 2, gemX, gemY, gemRadius);
       gemGrad.addColorStop(0, `rgba(255, 225, 255, ${0.45 + slowPulse * 0.40})`);
@@ -113,45 +282,31 @@
       ctx.beginPath();
       ctx.arc(gemX, gemY, gemRadius, 0, Math.PI * 2);
       ctx.fill();
-
-      if (slowPulse > 0.35) {
-        const rayAlpha = (slowPulse - 0.35) * 0.65;
-        const rayLen = w * (0.06 + slowPulse * 0.05);
-        ctx.strokeStyle = `rgba(253, 230, 255, ${rayAlpha})`;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(gemX - rayLen, gemY);
-        ctx.lineTo(gemX + rayLen, gemY);
-        ctx.moveTo(gemX, gemY - rayLen * 1.2);
-        ctx.lineTo(gemX, gemY + rayLen * 1.2);
-        ctx.stroke();
-      }
       ctx.restore();
     }
 
+    let splashActive = true;
     function loop(t) {
+      if (!splashActive) return;
       ctx.clearRect(0, 0, c.width, c.height);
-
       for (const s of sparks) {
-        s.x += s.vx;
-        s.y += s.vy;
+        s.x += s.vx; s.y += s.vy;
         if (s.y < -10) { s.y = c.height + 10; s.x = Math.random() * c.width; }
         ctx.fillStyle = s.gold ? `rgba(253, 224, 71, ${s.a})` : `rgba(192, 132, 252, ${s.a})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
-
       drawGemPulse(t);
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
 
-    function entrarNoJogo() {
-      alert('Tela Inicial finalizada! Próximo passo: Tela de Seleção das 4 Classes.');
+    function abrirSelecao() {
+      document.getElementById('splashScreen').classList.add('hidden');
+      setTimeout(() => { splashActive = false; }, 500);
     }
-  </script>
-</body>
-</html>
 
+    const dreadlordDesbloqueado = localStorage.getItem('kundra_dreadlord_unlocked') === '1';
+    let classeAtual = 0;
 
+    const CLASSES = [
+  

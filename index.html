@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -45,9 +44,8 @@
       width: 100%;
       height: 112px;
       border: none;
-      background: url('./btn-iniciar.jpg') no-repeat center center;
+      background: url('./btn-iniciar.png') no-repeat center center;
       background-size: contain;
-      mix-blend-mode: lighten;
       color: #fef08a;
       font-size: 16px;
       font-weight: 900;
@@ -61,18 +59,12 @@
       padding-top: 10px;
     }
     .btn-start:active { transform: scale(0.96); }
-
-
     .version-tag {
-      margin-top: 12px;
+      margin-top: 8px;
       font-size: 11px;
       letter-spacing: 2px;
       color: rgba(226, 232, 240, 0.7);
       text-shadow: 0 1px 4px #000;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.45), inset 0 0 10px rgba(168, 85, 247, 0.4); }
-      50% { box-shadow: 0 0 30px rgba(253, 224, 71, 0.85), inset 0 0 16px rgba(192, 132, 252, 0.7); }
     }
   </style>
 </head>
@@ -92,7 +84,7 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const sparks = Array.from({ length: 38 }, (_, i) => ({
+    const sparks = Array.from({ length: 36 }, (_, i) => ({
       x: Math.random() * c.width,
       y: Math.random() * c.height,
       r: 1 + Math.random() * 2.1,
@@ -102,15 +94,13 @@
       a: 0.3 + Math.random() * 0.65
     }));
 
-    function drawLogoEffects(t) {
+    function drawGemPulse(t) {
       const w = c.width;
       const h = c.height;
-
-      // 1. PULSO LENTO DA JOIA CENTRAL (posicionado exatamente no cristal da logo)
       const gemX = w * 0.50;
       const gemY = h * 0.415;
-      const slowPulse = 0.5 + 0.5 * Math.sin(t * 0.0014); // Ciclo bem lento (~4.5s)
-      const gemRadius = (w * 0.09) + slowPulse * (w * 0.055);
+      const slowPulse = 0.5 + 0.5 * Math.sin(t * 0.0014);
+      const gemRadius = (w * 0.085) + slowPulse * (w * 0.055);
 
       ctx.save();
       const gemGrad = ctx.createRadialGradient(gemX, gemY, 2, gemX, gemY, gemRadius);
@@ -124,7 +114,6 @@
       ctx.arc(gemX, gemY, gemRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Raios finos cruzando o cristal no pico do pulso
       if (slowPulse > 0.35) {
         const rayAlpha = (slowPulse - 0.35) * 0.65;
         const rayLen = w * (0.06 + slowPulse * 0.05);
@@ -137,46 +126,6 @@
         ctx.lineTo(gemX, gemY + rayLen * 1.2);
         ctx.stroke();
       }
-      ctx.restore();
-
-      // 2. MOVIMENTO SUAVE DE ENERGIA NAS DUAS ASAS
-      const wingWave = Math.sin(t * 0.0022);
-      const wingBreath = 0.5 + 0.5 * wingWave;
-
-      // Asa Esquerda (Serafim / Luz Dourada)
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      const leftX = w * (0.26 + wingWave * 0.015);
-      const leftY = h * (0.425 - wingWave * 0.012);
-      ctx.translate(leftX, leftY);
-      ctx.rotate(-0.38 + wingWave * 0.05);
-      const leftGrad = ctx.createRadialGradient(0, 0, 5, 0, 0, w * 0.24);
-      leftGrad.addColorStop(0, `rgba(254, 240, 138, ${0.22 + wingBreath * 0.24})`);
-      leftGrad.addColorStop(0.55, `rgba(245, 158, 11, ${0.12 + wingBreath * 0.14})`);
-      leftGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
-      ctx.fillStyle = leftGrad;
-      ctx.scale(1.4, 0.65);
-      ctx.beginPath();
-      ctx.arc(0, 0, w * 0.22, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Asa Direita (Sombria / Aura Roxa-Carmesim)
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      const rightX = w * (0.74 - wingWave * 0.015);
-      const rightY = h * (0.425 - wingWave * 0.012);
-      ctx.translate(rightX, rightY);
-      ctx.rotate(0.38 - wingWave * 0.05);
-      const rightGrad = ctx.createRadialGradient(0, 0, 5, 0, 0, w * 0.24);
-      rightGrad.addColorStop(0, `rgba(220, 38, 38, ${0.20 + wingBreath * 0.22})`);
-      rightGrad.addColorStop(0.55, `rgba(147, 51, 234, ${0.14 + wingBreath * 0.16})`);
-      rightGrad.addColorStop(1, 'rgba(147, 51, 234, 0)');
-      ctx.fillStyle = rightGrad;
-      ctx.scale(1.4, 0.65);
-      ctx.beginPath();
-      ctx.arc(0, 0, w * 0.22, 0, Math.PI * 2);
-      ctx.fill();
       ctx.restore();
     }
 
@@ -193,14 +142,16 @@
         ctx.fill();
       }
 
-      drawLogoEffects(t);
+      drawGemPulse(t);
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
 
     function entrarNoJogo() {
-      alert('Tela Inicial aprovada! Próximo passo: Tela de Seleção das 4 Classes com suas artes reais.');
+      alert('Tela Inicial finalizada! Próximo passo: Tela de Seleção das 4 Classes.');
     }
   </script>
 </body>
 </html>
+
+

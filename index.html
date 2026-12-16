@@ -25,7 +25,7 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: 12vh;
+      padding-bottom: 11dvh;
       z-index: 10;
       transition: opacity 0.45s ease;
     }
@@ -47,7 +47,7 @@
     }
     .btn-start {
       width: 100%;
-      height: 112px;
+      height: 108px;
       border: none;
       background: url('./btn-iniciar.png') no-repeat center center;
       background-size: contain;
@@ -65,14 +65,14 @@
     }
     .btn-start:active { transform: scale(0.96); }
     .version-tag {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 11px;
       letter-spacing: 2px;
       color: rgba(226, 232, 240, 0.7);
       text-shadow: 0 1px 4px #000;
     }
 
-    /* --- TELA 2: SANTUÁRIO DE SELEÇÃO --- */
+    /* --- TELA 2: SANTUÁRIO DE SELEÇÃO (ESTILO MU ONLINE) --- */
     .select-screen {
       position: fixed;
       inset: 0;
@@ -83,39 +83,51 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 10px 10px;
+      padding: 10px 10px 12px;
       z-index: 5;
-      overflow: hidden;
     }
+
+    /* Placa Superior Estilo MU Online */
     .top-banner {
+      position: relative;
       width: 100%;
       max-width: 410px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(10, 6, 22, 0.9) 0%, rgba(10, 6, 22, 0.65) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 10px;
-      padding: 5px 8px;
+      background: linear-gradient(180deg, rgba(28, 18, 12, 0.94) 0%, rgba(12, 8, 18, 0.90) 100%);
+      border: 2px solid #b45309;
+      box-shadow: inset 0 0 0 1px #fde047, 0 4px 16px rgba(0, 0, 0, 0.85);
+      border-radius: 6px;
+      padding: 6px 10px;
       z-index: 3;
-      flex-shrink: 0;
     }
+    .top-banner::before, .top-banner::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f59e0b;
+      font-size: 12px;
+    }
+    .top-banner::before { left: 10px; }
+    .top-banner::after { right: 10px; }
     .top-banner h2 {
       font-size: 16px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       color: #fde047;
-      text-shadow: 0 2px 6px #000;
+      text-shadow: 0 2px 4px #000, 0 0 10px rgba(245, 158, 11, 0.5);
     }
     .top-banner .evo-line {
       font-size: 10px;
-      color: #38bdf8;
+      color: #7dd3fc;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
     }
 
-    /* Palco Central do Personagem sobre o Pedestal */
+    /* Palco Central do Personagem */
     .pedestal-stage {
       position: relative;
-      flex: 1 1 auto;
+      flex: 1;
       min-height: 0;
       width: 100%;
       max-width: 420px;
@@ -131,60 +143,101 @@
     }
     .lock-badge {
       position: absolute;
-      top: 12%;
-      background: rgba(15, 6, 28, 0.92);
+      top: 18%;
+      background: linear-gradient(180deg, rgba(45, 10, 14, 0.95) 0%, rgba(18, 5, 8, 0.95) 100%);
       border: 1.5px solid #ef4444;
-      color: #fca5a5;
-      padding: 6px 12px;
-      border-radius: 8px;
+      box-shadow: inset 0 0 0 1px #fca5a5, 0 0 18px rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+      padding: 6px 14px;
+      border-radius: 5px;
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 1.2px;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
+      letter-spacing: 1.5px;
       display: none;
     }
 
-    /* Painel Inferior Compacto e Sempre Visível */
+    /* Painel Inferior Esculpido Estilo MU Online */
     .bottom-dock {
+      position: relative;
       width: 100%;
       max-width: 410px;
-      background: linear-gradient(180deg, rgba(14, 9, 28, 0.93) 0%, rgba(7, 4, 15, 0.98) 100%);
-      border: 1.5px solid rgba(245, 158, 11, 0.55);
-      border-radius: 12px;
+      background: linear-gradient(180deg, #1c1310 0%, #0d0912 45%, #07050a 100%);
+      border: 2px solid #b45309;
+      box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.55), 0 -6px 24px rgba(0, 0, 0, 0.92);
+      border-radius: 8px;
       padding: 8px;
-      box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.9);
       z-index: 3;
       flex-shrink: 0;
     }
-    .stats-bar {
+
+    /* Barra de Atributos Clássica MU (FOR / AGI / VIT / ENE) com Barras de Progresso */
+    .mu-stats-panel {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(126, 34, 206, 0.45);
-      border-radius: 7px;
-      padding: 4px 2px;
-      text-align: center;
-      margin-bottom: 5px;
-    }
-    .stats-bar b { display: block; color: #c084fc; font-size: 8.5px; letter-spacing: 0.4px; }
-    .stats-bar span { color: #fde047; font-weight: 900; font-size: 12px; }
-
-    .lore-box {
-      font-size: 10.5px;
-      color: #e2e8f0;
-      line-height: 1.25;
-      text-align: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #0b080e 0%, #16101c 100%);
+      border: 1.5px solid #78350f;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+      border-radius: 5px;
+      padding: 5px 5px 6px;
       margin-bottom: 6px;
     }
+    .mu-stat-cell {
+      background: rgba(24, 16, 20, 0.85);
+      border: 1px solid rgba(180, 83, 9, 0.45);
+      border-radius: 4px;
+      padding: 3px 4px;
+      text-align: center;
+    }
+    .mu-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      margin-bottom: 3px;
+    }
+    .mu-stat-top b {
+      color: #d97706;
+      letter-spacing: 0.5px;
+      font-weight: 900;
+    }
+    .mu-stat-top span {
+      color: #fef08a;
+      font-weight: 900;
+      font-size: 11.5px;
+      text-shadow: 0 1px 2px #000;
+    }
+    .mu-bar-track {
+      width: 100%;
+      height: 4px;
+      background: #09060c;
+      border: 1px solid #451a03;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .mu-bar-fill {
+      height: 100%;
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .lore-box {
+      font-size: 11px;
+      color: #d6d3d1;
+      line-height: 1.3;
+      text-align: center;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
     .secret-alert {
-      background: rgba(127, 29, 29, 0.55);
-      border: 1px solid #ef4444;
+      background: linear-gradient(180deg, rgba(69, 10, 10, 0.88) 0%, rgba(30, 6, 8, 0.92) 100%);
+      border: 1px solid #dc2626;
+      box-shadow: inset 0 0 8px rgba(239, 68, 68, 0.3);
       color: #fecaca;
-      border-radius: 7px;
+      border-radius: 5px;
       padding: 5px 8px;
       font-size: 10px;
-      line-height: 1.25;
+      line-height: 1.3;
       margin-bottom: 6px;
       display: none;
     }
@@ -196,72 +249,91 @@
     }
     .variant-btn {
       padding: 5px 4px;
-      border-radius: 6px;
-      border: 1px solid #7e22ce;
-      background: #180d2c;
-      color: #e9d5ff;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .variant-btn.active { border-color: #f59e0b; background: #3b0764; color: #fde047; }
-
-    .tabs-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-    .class-tab {
-      background: #140b24;
-      border: 1px solid #581c87;
-      color: #cbd5e1;
-      padding: 8px 2px;
-      border-radius: 7px;
+      border-radius: 5px;
+      border: 1px solid #78350f;
+      background: linear-gradient(180deg, #1f1618 0%, #0f0a0e 100%);
+      color: #d6d3d1;
       font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
     }
-    .class-tab.active {
-      border-color: #f59e0b;
-      background: linear-gradient(180deg, #3b0764 0%, #1e0836 100%);
-      color: #fde047;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+    .variant-btn.active {
+      border-color: #fde047;
+      background: linear-gradient(180deg, #451a03 0%, #1c0a02 100%);
+      color: #fef08a;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
     }
-    .class-tab.secret-tab { border-color: #991b1b; color: #fca5a5; }
-    .class-tab.secret-tab.active { border-color: #ef4444; background: #450a0a; color: #fff; }
 
+    /* Abas das Classes Estilo Placas de Bronze/Ouro */
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+    .class-tab {
+      background: linear-gradient(180deg, #231918 0%, #110c10 100%);
+      border: 1.5px solid #57534e;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: #a8a29e;
+      padding: 8px 2px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .class-tab.active {
+      border-color: #fde047;
+      background: linear-gradient(180deg, #78350f 0%, #291204 100%);
+      box-shadow: inset 0 0 8px rgba(253, 224, 71, 0.35), 0 0 10px rgba(245, 158, 11, 0.45);
+      color: #fef08a;
+    }
+    .class-tab.secret-tab { border-color: #7f1d1d; color: #fca5a5; }
+    .class-tab.secret-tab.active {
+      border-color: #f87171;
+      background: linear-gradient(180deg, #7f1d1d 0%, #2b0707 100%);
+      color: #fff;
+    }
+
+    /* Botões de Ação Esculpidos */
     .action-row {
       display: grid;
-      grid-template-columns: 1fr 2fr;
+      grid-template-columns: 1fr 2.2fr;
       gap: 6px;
     }
     .btn-preview {
-      padding: 10px 4px;
-      border-radius: 8px;
-      border: 1.5px solid #a855f7;
-      background: rgba(46, 16, 101, 0.85);
-      color: #f3e8ff;
+      padding: 11px 4px;
+      border-radius: 6px;
+      border: 1.5px solid #92400e;
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.25);
+      background: linear-gradient(180deg, #291815 0%, #120a09 100%);
+      color: #fde047;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 0.5px;
       cursor: pointer;
     }
+    .btn-preview:active { transform: scale(0.97); }
     .btn-enter {
-      padding: 10px 8px;
-      border: 1.5px solid #fde047;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
-      color: #fff;
+      padding: 11px 8px;
+      border: 1.5px solid #fef08a;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 0 14px rgba(217, 119, 6, 0.55);
+      border-radius: 6px;
+      background: linear-gradient(180deg, #d97706 0%, #92400e 55%, #451a03 100%);
+      color: #fef9c3;
       font-size: 13px;
       font-weight: 900;
-      letter-spacing: 1.5px;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+      letter-spacing: 2px;
+      text-shadow: 0 2px 3px #000;
       cursor: pointer;
     }
+    .btn-enter:active { transform: scale(0.98); }
     .btn-enter.disabled {
-      border-color: #52525b;
-      background: #27272a;
-      color: #71717a;
+      border-color: #44403c;
+      background: linear-gradient(180deg, #292524 0%, #171413 100%);
+      color: #78716c;
       box-shadow: none;
       cursor: not-allowed;
     }
@@ -291,11 +363,11 @@
     </div>
 
     <div class="bottom-dock">
-      <div class="stats-bar" id="heroStats"></div>
+      <div class="mu-stats-panel" id="heroStats"></div>
       <div class="lore-box" id="heroDesc"></div>
 
       <div class="secret-alert" id="secretAlert">
-        <b>🔒 CLASSE SECRETA:</b> Descubra a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para despertar o <b>Dreadlord</b>!
+        <b>🔒 CLASSE SECRETA:</b> Encontre a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para despertar o <b>Dreadlord</b>!
       </div>
 
       <div class="sub-variant-row" id="variantRow">
@@ -307,7 +379,7 @@
         <button class="class-tab active" onclick="selecionarClasse(0, this)">Knight</button>
         <button class="class-tab" onclick="selecionarClasse(1, this)">Weaver</button>
         <button class="class-tab" onclick="selecionarClasse(2, this)">Huntress</button>
-        <button class="class-tab secret-tab" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
+        <button class="class-tab secret-tab" onclick="selecionarClasse(3, this)">🔒 Dread</button>
       </div>
 
       <div class="action-row">
@@ -365,8 +437,7 @@
     function abrirSelecao() {
       document.getElementById('splashScreen').classList.add('hidden');
       setTimeout(() => { splashActive = false; }, 500);
-      resizeHero();
-      dispararAtaque();
+      setTimeout(() => { resizeHero(); dispararAtaque(); }, 60);
     }
 
     /* --- PALCO 2D PIXEL ART DO HERÓI NO SANTUÁRIO --- */
@@ -375,7 +446,7 @@
     function resizeHero() {
       const rect = hc.parentElement.getBoundingClientRect();
       hc.width = rect.width || window.innerWidth;
-      hc.height = rect.height || window.innerHeight * 0.48;
+      hc.height = rect.height || window.innerHeight * 0.52;
     }
     window.addEventListener('resize', resizeHero);
     resizeHero();
@@ -439,6 +510,14 @@
       dispararAtaque();
     }
 
+    function renderStatCell(label, val, barColor) {
+      const pct = Math.min(100, Math.round((val / 35) * 100));
+      return `<div class="mu-stat-cell">
+        <div class="mu-stat-top"><b>${label}</b><span>${val}</span></div>
+        <div class="mu-bar-track"><div class="mu-bar-fill" style="width:${pct}%;background:${barColor};"></div></div>
+      </div>`;
+    }
+
     function selecionarClasse(idx, btn) {
       classeAtual = idx;
       document.querySelectorAll('.class-tab').forEach(t => t.classList.remove('active'));
@@ -449,10 +528,10 @@
       document.getElementById('heroEvo').textContent = h.evo;
       document.getElementById('heroDesc').textContent = h.desc;
       document.getElementById('heroStats').innerHTML =
-        `<div><b>FORÇA</b><span>${h.str}</span></div>` +
-        `<div><b>AGILIDADE</b><span>${h.agi}</span></div>` +
-        `<div><b>VITALIDADE</b><span>${h.vit}</span></div>` +
-        `<div><b>ENERGIA</b><span>${h.ene}</span></div>`;
+        renderStatCell('FOR', h.str, 'linear-gradient(90deg,#dc2626,#f87171)') +
+        renderStatCell('AGI', h.agi, 'linear-gradient(90deg,#0284c7,#38bdf8)') +
+        renderStatCell('VIT', h.vit, 'linear-gradient(90deg,#16a34a,#4ade80)') +
+        renderStatCell('ENE', h.ene, 'linear-gradient(90deg,#7e22ce,#c084fc)');
 
       const isDreadlord = idx === 3;
       document.getElementById('variantRow').style.display = isDreadlord ? 'grid' : 'none';
@@ -468,7 +547,7 @@
         enterBtn.textContent = 'ENTRAR NO MUNDO';
       }
 
-      setTimeout(resizeHero, 20);
+      resizeHero();
       dispararAtaque();
     }
 
@@ -479,7 +558,7 @@
       const cl = CLASSES[classeAtual];
       const sp = getCutoutSprite(cl.img);
 
-      const idleBob = Math.sin(t * 0.004) * 3;
+      const idleBob = Math.sin(t * 0.004) * 3.2;
       let lungeX = 0, lungeY = 0, tilt = 0;
       if (attackTimer > 0) {
         const p = Math.sin((1 - attackTimer) * Math.PI);
@@ -495,20 +574,20 @@
       hctx.save();
       hctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
       hctx.beginPath();
-      hctx.ellipse(footX, h * 0.945, w * 0.15, 9, 0, 0, Math.PI * 2);
+      hctx.ellipse(footX, h * 0.945, w * 0.16, 9, 0, 0, Math.PI * 2);
       hctx.fill();
 
-      const auraGrad = hctx.createRadialGradient(footX, h * 0.94, 4, footX, h * 0.94, w * 0.24);
+      const auraGrad = hctx.createRadialGradient(footX, h * 0.94, 4, footX, h * 0.94, w * 0.25);
       auraGrad.addColorStop(0, cl.color + '55');
       auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
       hctx.fillStyle = auraGrad;
       hctx.beginPath();
-      hctx.ellipse(footX, h * 0.945, w * 0.24, 14, 0, 0, Math.PI * 2);
+      hctx.ellipse(footX, h * 0.945, w * 0.25, 15, 0, 0, Math.PI * 2);
       hctx.fill();
       hctx.restore();
 
       if (sp.ready && sp.canvas) {
-        const spriteH = h * (cl.id === 'dreadlord' ? 0.88 : 0.82);
+        const spriteH = h * (cl.id === 'dreadlord' ? 0.92 : 0.85);
         const spriteW = spriteH * (sp.canvas.width / sp.canvas.height);
         hctx.save();
         hctx.translate(footX, footY + idleBob);
@@ -532,12 +611,12 @@
           hctx.shadowColor = cl.color;
           hctx.shadowBlur = 18;
           hctx.beginPath();
-          hctx.arc(footX + 10, footY - h * 0.42, w * 0.25, -0.9 + p * 0.6, 0.7 + p * 0.6);
+          hctx.arc(footX + 10, footY - h * 0.44, w * 0.26, -0.9 + p * 0.6, 0.7 + p * 0.6);
           hctx.stroke();
         } else if (cl.id === 'huntress') {
           for (let k = -1; k <= 1; k++) {
             const ax = footX + 20 + p * (w * 0.35);
-            const ay = footY - h * 0.45 + k * (14 + p * 18);
+            const ay = footY - h * 0.46 + k * (14 + p * 18);
             hctx.strokeStyle = '#22d3ee';
             hctx.lineWidth = 3.5 * attackTimer;
             hctx.beginPath();
@@ -546,11 +625,11 @@
             hctx.stroke();
           }
         } else {
-          const orbR = 14 + p * (w * 0.23);
+          const orbR = 14 + p * (w * 0.24);
           hctx.strokeStyle = cl.color;
           hctx.lineWidth = 5 * attackTimer;
           hctx.beginPath();
-          hctx.arc(footX, footY - h * 0.45, orbR, 0, Math.PI * 2);
+          hctx.arc(footX, footY - h * 0.46, orbR, 0, Math.PI * 2);
           hctx.stroke();
         }
         hctx.restore();
@@ -563,7 +642,8 @@
     function entrarNoMundo() {
       const h = CLASSES[classeAtual];
       if (h.locked) return;
-      alert(`Herói escolhido: ${h.name}!\nPróximo passo: Criar o primeiro mapa 2D com os Globos de Vida/Mana e monstros!`);
+      alert(`Herói escolhido: ${h.name}!
+Próximo passo: Criar o primeiro mapa 2D com os Globos de Vida/Mana e monstros!`);
     }
 
     selecionarClasse(0);

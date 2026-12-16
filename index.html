@@ -6,22 +6,22 @@
   <title>KUNDRA: Seraphs & Shadows</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-    html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: #07050d; color: #f3e8ff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: #07050d; color: #f3e8ff; font-family: sans-serif; }
     .splash-screen { position: fixed; inset: 0; background: #07050d url('./capa.jpg') no-repeat center center; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 12vh; z-index: 30; transition: opacity 0.4s; }
     .splash-screen.hidden { opacity: 0; pointer-events: none; }
     canvas#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     .start-wrap { position: relative; z-index: 2; text-align: center; width: 92%; max-width: 390px; }
-    .btn-start { width: 100%; height: 112px; border: none; background: url('./btn-iniciar.png') no-repeat center center; background-size: contain; color: #fef08a; font-size: 16px; font-weight: 900; letter-spacing: 3px; text-shadow: 0 2px 6px #000, 0 0 14px rgba(245,158,11,0.9); text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; padding-top: 10px; }
+    .btn-start { width: 100%; height: 112px; border: none; background: url('./btn-iniciar.png') no-repeat center center; background-size: contain; color: #fef08a; font-size: 16px; font-weight: 900; letter-spacing: 3px; text-shadow: 0 2px 6px #000, 0 0 14px rgba(245,158,11,0.9); text-transform: uppercase; display: flex; align-items: center; justify-content: center; padding-top: 10px; }
     .version-tag { margin-top: 6px; font-size: 11px; letter-spacing: 2px; color: rgba(226,232,240,0.75); text-shadow: 0 1px 4px #000; }
-    .select-screen { position: fixed; inset: 0; background: #07050d url('./fundo-selecao.jpg') no-repeat center center; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 10px 10px 12px; z-index: 20; transition: opacity 0.35s; }
+    .select-screen { position: fixed; inset: 0; background: #07050d url('./fundo-selecao.jpg') no-repeat center center; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 10px; z-index: 20; transition: opacity 0.35s; }
     .select-screen.hidden { opacity: 0; pointer-events: none; }
-    .top-banner { width: 100%; max-width: 400px; text-align: center; background: linear-gradient(180deg, rgba(16,10,30,0.92), rgba(10,6,20,0.75)); border: 1.5px solid #d97706; border-radius: 10px; padding: 6px 8px; }
+    .top-banner { width: 100%; max-width: 400px; text-align: center; background: rgba(14,8,28,0.9); border: 1.5px solid #d97706; border-radius: 10px; padding: 6px; }
     .top-banner h2 { font-size: 17px; font-weight: 900; letter-spacing: 2px; color: #fde047; }
     .top-banner .evo-line { font-size: 10.5px; color: #38bdf8; font-weight: 700; }
     .pedestal-stage { position: relative; flex: 1; min-height: 150px; width: 100%; max-width: 410px; display: flex; align-items: flex-end; justify-content: center; }
     canvas#heroCanvas { width: 100%; height: 100%; display: block; }
     .lock-badge { position: absolute; top: 18%; background: rgba(15,6,28,0.92); border: 1.5px solid #ef4444; color: #fca5a5; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 900; display: none; }
-    .bottom-dock { width: 100%; max-width: 400px; background: linear-gradient(180deg, rgba(22,14,38,0.95), rgba(10,6,18,0.98)); border: 1.5px solid #d97706; border-radius: 12px; padding: 8px; }
+    .bottom-dock { width: 100%; max-width: 400px; background: rgba(16,10,30,0.95); border: 1.5px solid #d97706; border-radius: 12px; padding: 8px; }
     .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: rgba(0,0,0,0.65); border: 1px solid #78350f; border-radius: 7px; padding: 5px 3px; text-align: center; margin-bottom: 6px; }
     .stats-bar b { display: block; color: #d8b4fe; font-size: 9px; }
     .stats-bar span { color: #fde047; font-weight: 900; font-size: 12px; }
@@ -38,14 +38,12 @@
     .btn-preview { padding: 11px 4px; border-radius: 8px; border: 1.5px solid #a855f7; background: #2e1065; color: #f3e8ff; font-size: 11px; font-weight: 800; }
     .btn-enter { padding: 11px 8px; border: 1.5px solid #fde047; border-radius: 8px; background: linear-gradient(180deg, #d97706, #92400e); color: #fff; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; }
     .btn-enter.disabled { border-color: #52525b; background: #27272a; color: #71717a; }
-    /* --- TELA 3: MUNDO JOGÁVEL & HUD MU ONLINE --- */
     .game-screen { position: fixed; inset: 0; background: #05030a; z-index: 10; display: none; }
     canvas#worldCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
-    .top-hud { position: fixed; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 15; }
-    .map-pill { background: rgba(12,8,24,0.88); border: 1px solid #d97706; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: #fde047; }
-    .res-pill { background: rgba(12,8,24,0.88); border: 1px solid #7e22ce; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: #e9d5ff; }
-    .mu-hud { position: fixed; bottom: 0; left: 0; right: 0; height: 84px; background: linear-gradient(180deg, rgba(18,12,32,0.94), rgba(8,5,16,0.98)); border-top: 2px solid #b45309; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 15; }
-    .orb { width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #d97706; background: #140c1c; position: relative; overflow: hidden; box-shadow: inset 0 0 12px #000; flex-shrink: 0; }
+    .top-hud { position: fixed; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; z-index: 15; }
+    .map-pill, .res-pill { background: rgba(12,8,24,0.88); border: 1px solid #d97706; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: #fde047; }
+    .mu-hud { position: fixed; bottom: 0; left: 0; right: 0; height: 84px; background: rgba(14,9,26,0.96); border-top: 2px solid #b45309; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 15; }
+    .orb { width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #d97706; background: #140c1c; position: relative; overflow: hidden; flex-shrink: 0; }
     .orb-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; transition: height 0.2s; }
     .orb-hp .orb-fill { background: linear-gradient(180deg, #ef4444, #7f1d1d); }
     .orb-mp .orb-fill { background: linear-gradient(180deg, #3b82f6, #1e3a8a); }
@@ -55,11 +53,10 @@
     .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fde047); }
     .skill-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .sk-btn { padding: 8px 2px; border-radius: 7px; border: 1.5px solid #d97706; background: #23133d; color: #fef08a; font-size: 10px; font-weight: 900; text-align: center; }
-    .sk-btn:active { transform: scale(0.94); }
-    .npc-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 25; }
+    .npc-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 25; }
     .npc-box { width: 100%; max-width: 340px; background: #160d29; border: 2px solid #f59e0b; border-radius: 12px; padding: 14px; text-align: center; }
     .npc-box h3 { color: #fde047; font-size: 16px; margin-bottom: 6px; }
-    .npc-box p { font-size: 12px; color: #e2e8f0; line-height: 1.4; margin-bottom: 12px; }
+    .npc-box p { font-size: 12px; color: #e2e8f0; margin-bottom: 12px; }
     .npc-actions { display: flex; flex-direction: column; gap: 7px; }
     .npc-act-btn { padding: 10px; border-radius: 8px; border: 1px solid #f59e0b; background: #3b0764; color: #fde047; font-weight: 800; font-size: 12px; }
   </style>
@@ -134,7 +131,6 @@
     </div>
   </div>
   <script>
-    /* --- FX DA TELA INICIAL --- */
     const c = document.getElementById('fx'), ctx = c.getContext('2d');
     function resizeSplash() { c.width = window.innerWidth; c.height = window.innerHeight; }
     window.addEventListener('resize', resizeSplash); resizeSplash();
@@ -164,7 +160,6 @@
       resizeHero(); dispararAtaque();
     }
 
-    /* --- SELEÇÃO DE CLASSES & RECORTE DE SPRITES --- */
     const hc = document.getElementById('heroCanvas'), hctx = hc.getContext('2d');
     function resizeHero() { const r = hc.parentElement.getBoundingClientRect(); hc.width = r.width || window.innerWidth; hc.height = r.height || 300; }
     window.addEventListener('resize', resizeHero); resizeHero();
@@ -196,7 +191,6 @@
       { id: 'dreadlord', name: 'DREADLORD', evo: 'Classe Híbrida Secreta (Espada ou Cajado)', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord-blade.jpg', color: '#f43f5e', locked: !dreadlordUnlocked, range: 110, desc: 'Lorde híbrido que domina tanto a lâmina flamejante quanto a magia abissal proibida.' }
     ];
     CLASSES.forEach(cl => getCutout(cl.img)); getCutout('dreadlord-staff.jpg');
-
     function dispararAtaque() { attackTimer = 1.0; }
     function trocarVarianteDreadlord(tipo) {
       dreadlordVariant = tipo;
@@ -243,7 +237,6 @@
     requestAnimationFrame(loopHero);
     selecionarClasse(0);
 
-    /* --- MUNDO JOGÁVEL: AURÉLIA & FLORESTA AMALDIÇOADA --- */
     const wc = document.getElementById('worldCanvas'), wctx = wc.getContext('2d');
     const bgTown = new Image(); bgTown.src = 'cidade-aurelia.jpg';
     const bgForest = new Image(); bgForest.src = 'floresta-aurelia.jpg';
@@ -290,64 +283,138 @@
       if (novo === 'forest') {
         G.player.x = 450; G.player.y = 1360;
         document.getElementById('hudMap').textContent = '🌲 FLORESTA AMALDIÇOADA';
-        const spawns = [, [0, 560, 1100], [0, 420, 960],
-, [1, 610, 790], [1, 470, 660],
-, [2, 580, 470], [3, 450, 260]
-        ];
+        const spawns = [[0, 320, 1180], [0, 560, 1100], [0, 420, 960], [1, 310, 820], [1, 610, 790], [1, 470, 660], [2, 340, 510], [2, 580, 470], [3, 450, 260]];
         spawns.forEach(([tIdx, mx, my]) => {
           const mt = MOB_TYPES[tIdx];
           G.mobs.push({ ...mt, tIdx, x: mx, y: my, homeX: mx, homeY: my, maxHp: mt.hp, cd: 0, deadTimer: 0 });
         });
       } else {
-trocarMapa('town'); addText(p.x, p.y - 60, 'Ressuscitado em Aurélia!', '#38bdf8'); }
-atualizarHUD();
-}
-if (m.cd > 0) m.cd--;
-const sp = getCutout(m.img);
-wctx.fillStyle = 'rgba(0,0,0,0.5)'; wctx.beginPath(); wctx.ellipse(m.x, m.y, 24, 8, 0, 0, Math.PI * 2); wctx.fill();
-if (sp.ready) {
-const sh = m.size, sw = sh * (sp.canvas.width / sp.canvas.height);
-wctx.drawImage(sp.canvas, m.x - sw * 0.5, m.y - sh, sw, sh);
-}
-// Barra de HP do Monstro
-wctx.fillStyle = '#18181b'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52, 5);
-wctx.fillStyle = '#ef4444'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52 * (m.hp / m.maxHp), 5);
-wctx.fillStyle = '#fca5a5'; wctx.font = 'bold 10px sans-serif';
-wctx.fillText(${m.name} Lv.${m.lv}, m.x, m.y - m.size - 16);
-}
-}
-// Desenha o Herói
-const hsp = getCutout(cl.img);
-wctx.fillStyle = 'rgba(0,0,0,0.55)'; wctx.beginPath(); wctx.ellipse(p.x, p.y, 22, 7, 0, 0, Math.PI * 2); wctx.fill();
-if (hsp.ready) {
-const sh = 82, sw = sh * (hsp.canvas.width / hsp.canvas.height);
-wctx.save();
-wctx.translate(p.x, p.y - (p.swing > 0 ? 6 : 0));
-wctx.scale(p.dir, 1);
-wctx.drawImage(hsp.canvas, -sw * 0.5, -sh, sw, sh);
-wctx.restore();
-}
-// Ondas de Golpe
-for (let i = G.fx.length - 1; i >= 0; i--) {
-const f = G.fx[i]; f.life--;
-wctx.strokeStyle = f.color; wctx.lineWidth = 3;
-wctx.beginPath(); wctx.arc(f.x, f.y, f.r * (1 - f.life / 16), 0, Math.PI * 2); wctx.stroke();
-if (f.life <= 0) G.fx.splice(i, 1);
-}
-// Números Flutuantes
-for (let i = G.texts.length - 1; i >= 0; i--) {
-const tx = G.texts[i]; tx.y -= 0.7; tx.life--;
-wctx.fillStyle = tx.color; wctx.font = 'bold 12px sans-serif';
-wctx.fillText(tx.txt, tx.x, tx.y);
-if (tx.life <= 0) G.texts.splice(i, 1);
-}
-wctx.restore();
-// Desenha Analógico Virtual na tela ao tocar
-if (G.joy.active) {
-wctx.strokeStyle = 'rgba(253, 224, 71, 0.45)'; wctx.lineWidth = 2;
-wctx.beginPath(); wctx.arc(G.joy.sx, G.joy.sy, 42, 0, Math.PI * 2); wctx.stroke();
-wctx.fillStyle = 'rgba(245, 158, 11, 0.65)';
-wctx.beginPath(); wctx.arc(G.joy.sx + G.joy.dx * 35, G.joy.sy + G.joy.dy * 35, 16, 0, Math.PI * 2); wctx.fill();
-}
-requestAnimationFrame(loopWorld);
-}
+        G.player.x = 450; G.player.y = 330;
+        document.getElementById('hudMap').textContent = '🏰 AURÉLIA (Zona Segura)';
+      }
+      addText(G.player.x, G.player.y - 50, novo === 'forest' ? 'FLORESTA AMALDIÇOADA' : 'CIDADE DE AURÉLIA', '#fde047');
+    }
+
+    function atualizarHUD() {
+      const p = G.player;
+      document.getElementById('hudStats').textContent = `Lv.${p.lv} • 🪙 ${p.gold}`;
+      document.getElementById('hpFill').style.height = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
+      document.getElementById('hpTxt').textContent = `${Math.ceil(p.hp)}/${p.maxHp}`;
+      document.getElementById('mpFill').style.height = `${Math.max(0, (p.mp / p.maxMp) * 100)}%`;
+      document.getElementById('mpTxt').textContent = `${Math.ceil(p.mp)}/${p.maxMp}`;
+      document.getElementById('xpFill').style.width = `${Math.min(100, (p.xp / p.xpNext) * 100)}%`;
+      document.getElementById('btnPotHp').textContent = `🧪 HP (${p.potHp})`;
+      document.getElementById('btnPotMp').textContent = `💧 MP (${p.potMp})`;
+    }
+
+    function addText(x, y, txt, color) { G.texts.push({ x, y, txt, color, life: 48 }); }
+    function usarPocaoHP() { const p = G.player; if (p.potHp <= 0 || p.hp >= p.maxHp) return; p.potHp--; p.hp = Math.min(p.maxHp, p.hp + Math.round(p.maxHp * 0.55)); addText(p.x, p.y - 40, '+HP', '#f87171'); atualizarHUD(); }
+    function usarPocaoMP() { const p = G.player; if (p.potMp <= 0 || p.mp >= p.maxMp) return; p.potMp--; p.mp = Math.min(p.maxMp, p.mp + Math.round(p.maxMp * 0.6)); addText(p.x, p.y - 40, '+MP', '#60a5fa'); atualizarHUD(); }
+    function usarAtaqueBasico() { executaGolpe(1.0, 0); }
+    function usarHabilidade() { if (G.player.mp < 15) { addText(G.player.x, G.player.y - 40, 'SEM MANA!', '#60a5fa'); return; } G.player.mp -= 15; atualizarHUD(); executaGolpe(2.1, 1); }
+
+    function executaGolpe(mult, isSkill) {
+      const p = G.player, cl = CLASSES[classeAtual]; p.swing = 14;
+      if (G.map === 'town') {
+        for (const n of NPCS) { if (Math.hypot(n.x - p.x, n.y - p.y) < 110) { abrirNPC(n); return; } }
+        addText(p.x, p.y - 45, 'Zona Segura', '#94a3b8'); return;
+      }
+      G.fx.push({ x: p.x, y: p.y - 25, r: isSkill ? cl.range + 45 : cl.range, color: cl.color, life: 14 });
+      for (const m of G.mobs) {
+        if (m.deadTimer > 0) continue;
+        if (Math.hypot(m.x - p.x, m.y - p.y) <= (isSkill ? cl.range + 50 : cl.range + 15)) {
+          const dmg = Math.round((p.atk + p.weaponLv * 6) * mult * (0.9 + Math.random() * 0.25));
+          m.hp -= dmg; addText(m.x, m.y - 45, `-${dmg}`, isSkill ? '#fde047' : '#fff');
+          if (m.hp <= 0) {
+            m.deadTimer = 360; p.xp += m.xp; p.gold += m.gold;
+            addText(m.x, m.y - 65, `+${m.xp} XP +${m.gold}🪙`, '#4ade80');
+            if (p.xp >= p.xpNext) { p.xp -= p.xpNext; p.lv++; p.xpNext = Math.round(p.xpNext * 1.45); p.maxHp += 25; p.hp = p.maxHp; p.maxMp += 15; p.mp = p.maxMp; p.atk += 5; addText(p.x, p.y - 75, `LEVEL UP! Lv.${p.lv}`, '#fde047'); }
+          }
+        }
+      }
+      atualizarHUD();
+    }
+
+    function abrirNPC(npc) {
+      const modal = document.getElementById('npcModal'), act = document.getElementById('npcActions');
+      document.getElementById('npcTitle').textContent = npc.name; act.innerHTML = '';
+      if (npc.role === 'potions') {
+        document.getElementById('npcMsg').textContent = 'Bem-vindo a Aurélia! Minhas poções mantêm você vivo na Floresta Amaldiçoada.';
+        act.innerHTML = `<button class="npc-act-btn" onclick="comprarItem('hp')">Comprar Poção HP (🪙 30)</button><button class="npc-act-btn" onclick="comprarItem('mp')">Comprar Poção MP (🪙 30)</button><button class="npc-act-btn" onclick="fecharNPC()">Fechar</button>`;
+      } else if (npc.role === 'forge') {
+        const custo = G.player.weaponLv * 80;
+        document.getElementById('npcMsg').textContent = `Arma atual: +${G.player.weaponLv}. Deseja reforjar?`;
+        act.innerHTML = `<button class="npc-act-btn" onclick="comprarItem('forge')">Aprimorar para +${G.player.weaponLv + 1} (🪙 ${custo})</button><button class="npc-act-btn" onclick="fecharNPC()">Fechar</button>`;
+      } else {
+        document.getElementById('npcMsg').textContent = 'Atravesse o Portão Norte de Aurélia para caçar na Floresta Amaldiçoada. Nas Ruínas Submersas além dela há uma passagem oculta ligada ao Dreadlord...';
+        act.innerHTML = `<button class="npc-act-btn" onclick="fecharNPC()">Aceitar & Fechar</button>`;
+      }
+      modal.style.display = 'flex';
+    }
+    function fecharNPC() { document.getElementById('npcModal').style.display = 'none'; }
+    function comprarItem(tipo) {
+      const p = G.player;
+      if (tipo === 'hp' && p.gold >= 30) { p.gold -= 30; p.potHp++; }
+      else if (tipo === 'mp' && p.gold >= 30) { p.gold -= 30; p.potMp++; }
+      else if (tipo === 'forge') { const c = p.weaponLv * 80; if (p.gold >= c) { p.gold -= c; p.weaponLv++; } }
+      atualizarHUD(); fecharNPC();
+    }
+
+    wc.addEventListener('touchstart', e => { const t = e.touches[0]; G.joy = { active: true, sx: t.clientX, sy: t.clientY, dx: 0, dy: 0 }; }, { passive: false });
+    wc.addEventListener('touchmove', e => { if (!G.joy.active) return; e.preventDefault(); const t = e.touches[0], vx = t.clientX - G.joy.sx, vy = t.clientY - G.joy.sy, dist = Math.hypot(vx, vy) || 1; G.joy.dx = (vx / dist) * Math.min(dist, 45) / 45; G.joy.dy = (vy / dist) * Math.min(dist, 45) / 45; }, { passive: false });
+    wc.addEventListener('touchend', () => { G.joy.active = false; G.joy.dx = 0; G.joy.dy = 0; });
+
+    function loopWorld() {
+      if (!G.active) return;
+      const p = G.player, cl = CLASSES[classeAtual];
+      if (G.joy.active) { p.x = Math.max(110, Math.min(W - 110, p.x + G.joy.dx * 3.8)); p.y = Math.max(180, Math.min(H - 160, p.y + G.joy.dy * 3.8)); if (Math.abs(G.joy.dx) > 0.1) p.dir = G.joy.dx > 0 ? 1 : -1; }
+      if (p.swing > 0) p.swing--;
+      if (G.map === 'town' && p.y < 235 && Math.abs(p.x - 450) < 95) trocarMapa('forest');
+      else if (G.map === 'forest' && p.y > 1420 && Math.abs(p.x - 450) < 95) trocarMapa('town');
+
+      const zoom = 1.45, camX = Math.max(0, Math.min(W - wc.width / zoom, p.x - (wc.width / zoom) * 0.5)), camY = Math.max(0, Math.min(H - wc.height / zoom, p.y - (wc.height / zoom) * 0.5));
+      wctx.clearRect(0, 0, wc.width, wc.height); wctx.save(); wctx.scale(zoom, zoom); wctx.translate(-camX, -camY);
+      const bg = G.map === 'town' ? bgTown : bgForest; if (bg.complete) wctx.drawImage(bg, 0, 0, W, H);
+      wctx.fillStyle = 'rgba(253,224,71,0.85)'; wctx.font = 'bold 13px sans-serif'; wctx.textAlign = 'center';
+      wctx.fillText(G.map === 'town' ? '▲ SAÍDA: FLORESTA AMALDIÇOADA ▲' : '▼ VOLTAR PARA AURÉLIA ▼', 450, G.map === 'town' ? 220 : 1435);
+
+      if (G.map === 'town') {
+        for (const n of NPCS) {
+          const sp = getCutout(n.img);
+          wctx.fillStyle = 'rgba(0,0,0,0.45)'; wctx.beginPath(); wctx.ellipse(n.x, n.y, 22, 7, 0, 0, Math.PI * 2); wctx.fill();
+          if (sp.ready) { const sh = 78, sw = sh * (sp.canvas.width / sp.canvas.height); wctx.drawImage(sp.canvas, n.x - sw * 0.5, n.y - sh, sw, sh); }
+          wctx.fillStyle = '#fde047'; wctx.font = 'bold 11px sans-serif'; wctx.fillText(n.name, n.x, n.y - 82);
+        }
+      } else {
+        for (const m of G.mobs) {
+          if (m.deadTimer > 0) { m.deadTimer--; if (m.deadTimer === 0) { m.hp = m.maxHp; m.x = m.homeX; m.y = m.homeY; } continue; }
+          const dist = Math.hypot(p.x - m.x, p.y - m.y);
+          if (dist < 220 && dist > 45) { m.x += ((p.x - m.x) / dist) * 1.45; m.y += ((p.y - m.y) / dist) * 1.45; }
+          else if (dist <= 48 && m.cd <= 0) { m.cd = 65; p.hp = Math.max(0, p.hp - m.atk); addText(p.x, p.y - 45, `-${m.atk}`, '#ef4444'); if (p.hp <= 0) { p.hp = p.maxHp; trocarMapa('town'); addText(p.x, p.y - 60, 'Ressuscitado em Aurélia!', '#38bdf8'); } atualizarHUD(); }
+          if (m.cd > 0) m.cd--;
+          const sp = getCutout(m.img);
+          wctx.fillStyle = 'rgba(0,0,0,0.5)'; wctx.beginPath(); wctx.ellipse(m.x, m.y, 24, 8, 0, 0, Math.PI * 2); wctx.fill();
+          if (sp.ready) { const sh = m.size, sw = sh * (sp.canvas.width / sp.canvas.height); wctx.drawImage(sp.canvas, m.x - sw * 0.5, m.y - sh, sw, sh); }
+          wctx.fillStyle = '#18181b'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52, 5);
+          wctx.fillStyle = '#ef4444'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52 * (m.hp / m.maxHp), 5);
+          wctx.fillStyle = '#fca5a5'; wctx.font = 'bold 10px sans-serif'; wctx.fillText(`${m.name} Lv.${m.lv}`, m.x, m.y - m.size - 16);
+        }
+      }
+
+      const hsp = getCutout(cl.img);
+      wctx.fillStyle = 'rgba(0,0,0,0.55)'; wctx.beginPath(); wctx.ellipse(p.x, p.y, 22, 7, 0, 0, Math.PI * 2); wctx.fill();
+      if (hsp.ready) { const sh = 82, sw = sh * (hsp.canvas.width / hsp.canvas.height); wctx.save(); wctx.translate(p.x, p.y - (p.swing > 0 ? 6 : 0)); wctx.scale(p.dir, 1); wctx.drawImage(hsp.canvas, -sw * 0.5, -sh, sw, sh); wctx.restore(); }
+
+      for (let i = G.fx.length - 1; i >= 0; i--) { const f = G.fx[i]; f.life--; wctx.strokeStyle = f.color; wctx.lineWidth = 3; wctx.beginPath(); wctx.arc(f.x, f.y, f.r * (1 - f.life / 16), 0, Math.PI * 2); wctx.stroke(); if (f.life <= 0) G.fx.splice(i, 1); }
+      for (let i = G.texts.length - 1; i >= 0; i--) { const tx = G.texts[i]; tx.y -= 0.7; tx.life--; wctx.fillStyle = tx.color; wctx.font = 'bold 12px sans-serif'; wctx.fillText(tx.txt, tx.x, tx.y); if (tx.life <= 0) G.texts.splice(i, 1); }
+      wctx.restore();
+
+      if (G.joy.active) {
+        wctx.strokeStyle = 'rgba(253,224,71,0.45)'; wctx.lineWidth = 2; wctx.beginPath(); wctx.arc(G.joy.sx, G.joy.sy, 42, 0, Math.PI * 2); wctx.stroke();
+        wctx.fillStyle = 'rgba(245,158,11,0.65)'; wctx.beginPath(); wctx.arc(G.joy.sx + G.joy.dx * 35, G.joy.sy + G.joy.dy * 35, 16, 0, Math.PI * 2); wctx.fill();
+      }
+      requestAnimationFrame(loopWorld);
+    }
+  </script>
+</body>
+</html>

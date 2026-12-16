@@ -8,6 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%;
+      height: 100%;
       height: 100dvh;
       overflow: hidden;
       background: #07050d;
@@ -25,7 +26,7 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: 12vh;
+      padding-bottom: 11vh;
       z-index: 10;
       transition: opacity 0.45s ease;
     }
@@ -65,7 +66,7 @@
     }
     .btn-start:active { transform: scale(0.96); }
     .version-tag {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 11px;
       letter-spacing: 2px;
       color: rgba(226, 232, 240, 0.7);
@@ -82,37 +83,35 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 8px 10px;
+      padding: 8px 8px 10px;
       z-index: 5;
     }
 
-    /* Placa de Título Superior */
     .top-banner {
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(22, 12, 38, 0.94) 0%, rgba(10, 6, 20, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(16, 10, 28, 0.92) 0%, rgba(10, 6, 20, 0.85) 100%);
       border: 1.5px solid #b45309;
-      box-shadow: inset 0 0 0 1px #fde04755, 0 4px 16px rgba(0,0,0,0.85);
+      box-shadow: 0 0 0 1px #451a03, inset 0 0 12px rgba(245, 158, 11, 0.25), 0 4px 12px rgba(0,0,0,0.8);
       border-radius: 8px;
       padding: 6px 10px;
       z-index: 3;
       flex-shrink: 0;
     }
     .top-banner h2 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #fde047;
       text-shadow: 0 2px 4px #000;
     }
     .top-banner .evo-line {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #38bdf8;
       font-weight: 700;
     }
 
-    /* Palco Central do Personagem */
     .pedestal-stage {
       position: relative;
       flex: 1;
@@ -135,200 +134,188 @@
       background: rgba(15, 6, 28, 0.92);
       border: 1.5px solid #ef4444;
       color: #fca5a5;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 1px;
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.65);
       display: none;
     }
 
-    /* Botões flutuantes de variante do Dreadlord logo acima da moldura */
-    .sub-variant-row {
-      display: none;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      width: 100%;
-      max-width: 410px;
-      margin-bottom: 4px;
-      z-index: 4;
-      flex-shrink: 0;
-    }
-    .variant-btn {
-      padding: 5px 4px;
-      border-radius: 6px;
-      border: 1px solid #92400e;
-      background: rgba(15, 8, 28, 0.94);
-      color: #e9d5ff;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .variant-btn.active {
-      border-color: #fde047;
-      background: #450a0a;
-      color: #fde047;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
-    }
-
-    /* --- PAINEL ARTÍSTICO ESCULPIDO (16:10 EXATO) --- */
-    .ornate-dock {
+    /* --- PAINEL ORNAMENTAL COM AS 5 ARTES TEMÁTICAS (PROPORÇÃO EXATA 16:10) --- */
+    .ornate-panel {
       position: relative;
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       aspect-ratio: 16 / 10;
-      background-color: #09060d;
       background-image: url('./ui-knight.jpg');
       background-size: 100% 100%;
       background-repeat: no-repeat;
       border-radius: 8px;
-      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.95);
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.9);
       z-index: 3;
       flex-shrink: 0;
-      transition: background-image 0.25s ease;
     }
 
-    /* 1. Compartimentos dos 4 Atributos (Linha superior da arte: top 12% a 28%) */
+    /* Linha 1: Atributos FOR, AGI, VIT, ENE (alinhados no centro de cada compartimento superior) */
     .slot-stats {
       position: absolute;
-      top: 12.2%;
+      top: 10.2%;
       left: 5.5%;
       width: 89%;
-      height: 15.5%;
+      height: 16.5%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2.2%;
+      gap: 1.8%;
     }
-    .stat-cell {
+    .stat-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 2px;
+      justify-content: center;
+      padding-bottom: 12%;
+      line-height: 1.05;
     }
-    .stat-cell b {
+    .stat-item b {
       font-size: 9px;
       color: #e2e8f0;
       letter-spacing: 0.8px;
-      text-shadow: 0 1px 2px #000;
-      line-height: 1.05;
+      text-shadow: 0 1px 3px #000;
     }
-    .stat-cell span {
+    .stat-item span {
       font-size: 12.5px;
       font-weight: 900;
       color: #fde047;
-      text-shadow: 0 1px 3px #000;
-      line-height: 1.05;
+      text-shadow: 0 1px 4px #000;
     }
 
-    /* 2. Compartimento Central de Lore / Missão Secreta (top 34% a 56%) */
-    .slot-lore {
+    /* Linha 2: Caixa Central de Lore / Aviso Secreto / Variante Dreadlord */
+    .slot-center {
       position: absolute;
-      top: 34.5%;
-      left: 6.5%;
-      width: 87%;
-      height: 21.5%;
+      top: 31.8%;
+      left: 6.2%;
+      width: 87.6%;
+      height: 25.0%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 2px 10px;
       text-align: center;
-      padding: 2px 8px;
-      font-size: 10.5px;
-      line-height: 1.25;
-      color: #f1f5f9;
-      text-shadow: 0 1px 3px #000;
       overflow: hidden;
     }
-    .slot-lore.secret-mode {
+    .lore-text {
+      font-size: 11px;
+      color: #f1f5f9;
+      line-height: 1.25;
+      text-shadow: 0 1px 3px #000;
+    }
+    .secret-text {
+      font-size: 9.8px;
       color: #fecaca;
-      font-size: 9.6px;
-      line-height: 1.2;
+      line-height: 1.22;
+      text-shadow: 0 1px 3px #000;
+      display: none;
+    }
+    .variant-bar {
+      display: none;
+      gap: 6px;
+      margin-top: 3px;
+    }
+    .var-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #f59e0b;
+      background: rgba(15, 8, 30, 0.88);
+      color: #fde047;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .var-pill.active {
+      background: #7e22ce;
+      color: #fff;
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.7);
     }
 
-    /* 3. Compartimentos das 4 Abas de Classes (top 63.2% a 74.8%) */
+    /* Linha 3: As 4 Abas das Classes (centralizadas no miolo de cada placa) */
     .slot-tabs {
       position: absolute;
-      top: 63.2%;
+      top: 62.2%;
       left: 5.5%;
       width: 89%;
-      height: 11.6%;
+      height: 13.0%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2.2%;
+      gap: 1.6%;
     }
-    .class-tab {
-      width: 100%;
-      height: 100%;
+    .tab-hit {
       background: transparent;
       border: none;
       color: #cbd5e1;
       font-size: 10.5px;
       font-weight: 800;
+      letter-spacing: 0.3px;
       text-shadow: 0 1px 3px #000;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      line-height: 1;
-      padding: 0 2px;
+      width: 100%;
+      height: 100%;
     }
-    .class-tab.active {
-      color: #fde047;
-      text-shadow: 0 0 8px rgba(253, 224, 71, 0.8), 0 1px 3px #000;
+    .tab-hit.active {
+      color: #fef08a;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.85), 0 1px 3px #000;
     }
-    .class-tab.secret-tab { color: #fca5a5; }
-    .class-tab.secret-tab.active { color: #fff; text-shadow: 0 0 8px rgba(239, 68, 68, 0.9), 0 1px 3px #000; }
+    .tab-hit.secret { color: #fca5a5; }
+    .tab-hit.secret.active { color: #fff; text-shadow: 0 0 8px rgba(239, 68, 68, 0.9); }
 
-    /* 4. Compartimentos dos 2 Botões Inferiores (top 80.5% a 92.5%) */
+    /* Linha 4: Botões Inferiores (GOLPE à esquerda e ENTRAR NO MUNDO à direita) */
     .slot-actions {
       position: absolute;
-      top: 80.5%;
+      top: 78.6%;
       left: 5.5%;
       width: 89%;
-      height: 12.0%;
+      height: 14.2%;
+      display: flex;
+      gap: 2.2%;
     }
-    .btn-preview {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 28.5%;
+    .hit-preview {
+      width: 31.2%;
       height: 100%;
       background: transparent;
       border: none;
-      color: #f3e8ff;
+      color: #fde047;
       font-size: 10.5px;
       font-weight: 900;
-      text-shadow: 0 1px 3px #000;
+      letter-spacing: 0.6px;
+      text-shadow: 0 1px 4px #000;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .btn-preview:active { transform: scale(0.95); }
-
-    .btn-enter {
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 67.5%;
+    .hit-preview:active, .hit-enter:active { transform: scale(0.96); }
+    .hit-enter {
+      width: 66.6%;
       height: 100%;
       background: transparent;
       border: none;
-      color: #fef08a;
-      font-size: 13px;
+      color: #fff;
+      font-size: 12.5px;
       font-weight: 900;
-      letter-spacing: 1.5px;
-      text-shadow: 0 2px 4px #000, 0 0 10px rgba(245, 158, 11, 0.85);
+      letter-spacing: 1.8px;
+      text-shadow: 0 2px 5px #000, 0 0 10px rgba(253, 224, 71, 0.65);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .btn-enter:active { transform: scale(0.97); }
-    .btn-enter.disabled {
-      color: #a1a1aa;
-      text-shadow: 0 1px 2px #000;
+    .hit-enter.disabled {
+      color: #9ca3af;
+      text-shadow: 0 1px 3px #000;
       cursor: not-allowed;
     }
   </style>
@@ -346,7 +333,7 @@
 
   <!-- TELA 2: SANTUÁRIO DE SELEÇÃO -->
   <div class="select-screen" id="selectScreen">
-    <div class="top-banner" id="topBanner">
+    <div class="top-banner">
       <h2 id="heroName">ABYSSAL KNIGHT</h2>
       <div class="evo-line" id="heroEvo">Evolução: Chaos Knight</div>
     </div>
@@ -356,25 +343,34 @@
       <div class="lock-badge" id="lockBadge">🔒 MISSÃO SECRETA</div>
     </div>
 
-    <div class="sub-variant-row" id="variantRow">
-      <button class="variant-btn active" id="varBlade" onclick="trocarVarianteDreadlord('blade')">⚔️ Lâmina Carmesim</button>
-      <button class="variant-btn" id="varStaff" onclick="trocarVarianteDreadlord('staff')">🔮 Arconte do Vazio</button>
-    </div>
-
-    <div class="ornate-dock" id="ornateDock">
+    <div class="ornate-panel" id="ornatePanel">
+      <!-- Linha 1: Atributos -->
       <div class="slot-stats" id="heroStats"></div>
-      <div class="slot-lore" id="heroLore"></div>
 
-      <div class="slot-tabs">
-        <button class="class-tab active" onclick="selecionarClasse(0, this)">Knight</button>
-        <button class="class-tab" onclick="selecionarClasse(1, this)">Weaver</button>
-        <button class="class-tab" onclick="selecionarClasse(2, this)">Huntress</button>
-        <button class="class-tab secret-tab" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
+      <!-- Linha 2: Lore / Aviso Secreto -->
+      <div class="slot-center">
+        <div class="lore-text" id="heroDesc"></div>
+        <div class="secret-text" id="secretAlert">
+          <b>🔒 CLASSE SECRETA:</b> Encontre a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para despertar o <b>Dreadlord</b>!
+        </div>
+        <div class="variant-bar" id="variantRow">
+          <button class="var-pill active" id="varBlade" onclick="trocarVarianteDreadlord('blade')">⚔️ Lâmina</button>
+          <button class="var-pill" id="varStaff" onclick="trocarVarianteDreadlord('staff')">🔮 Cajado</button>
+        </div>
       </div>
 
+      <!-- Linha 3: Abas das Classes -->
+      <div class="slot-tabs">
+        <button class="tab-hit active" onclick="selecionarClasse(0, this)">Knight</button>
+        <button class="tab-hit" onclick="selecionarClasse(1, this)">Weaver</button>
+        <button class="tab-hit" onclick="selecionarClasse(2, this)">Huntress</button>
+        <button class="tab-hit secret" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
+      </div>
+
+      <!-- Linha 4: Ações -->
       <div class="slot-actions">
-        <button class="btn-preview" onclick="dispararAtaque()">⚔️ GOLPE</button>
-        <button class="btn-enter" id="btnEnter" onclick="entrarNoMundo()">ENTRAR NO MUNDO</button>
+        <button class="hit-preview" onclick="dispararAtaque()">⚔️ GOLPE</button>
+        <button class="hit-enter" id="btnEnter" onclick="entrarNoMundo()">ENTRAR NO MUNDO</button>
       </div>
     </div>
   </div>
@@ -437,7 +433,7 @@
     function resizeHero() {
       const rect = hc.parentElement.getBoundingClientRect();
       hc.width = rect.width || window.innerWidth;
-      hc.height = rect.height || window.innerHeight * 0.46;
+      hc.height = rect.height || window.innerHeight * 0.52;
     }
     window.addEventListener('resize', resizeHero);
     resizeHero();
@@ -449,10 +445,10 @@
     const spriteCache = {};
 
     const CLASSES = [
-      { id: 'knight', name: 'ABYSSAL KNIGHT', evo: 'Evolução: Chaos Knight', str: 28, agi: 20, vit: 25, ene: 10, img: 'knight.jpg', ui: 'ui-knight.jpg', border: '#b45309', color: '#ef4444', locked: false, desc: 'Guerreiro de linha de frente especialista em cortes giratórios e armaduras pesadas.' },
-      { id: 'weaver', name: 'SHADOW WEAVER', evo: 'Evolução: Soul Reaper', str: 12, agi: 18, vit: 15, ene: 35, img: 'weaver.jpg', ui: 'ui-weaver.jpg', border: '#7e22ce', color: '#a855f7', locked: false, desc: 'Mestre das artes sombrias e invocações espectrais de longo alcance.' },
-      { id: 'huntress', name: 'SYLVAN HUNTRESS', evo: 'Evolução: Seraphic Archer', str: 18, agi: 32, vit: 18, ene: 15, img: 'huntress.jpg', ui: 'ui-huntress.jpg', border: '#0d9488', color: '#22d3ee', locked: false, desc: 'Arqueira élfica ágil com disparos múltiplos e bênçãos celestiais.' },
-      { id: 'dreadlord', name: 'DREADLORD', evo: 'Classe Híbrida Secreta (Espada ou Cajado)', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord-blade.jpg', ui: 'ui-dread-blade.jpg', border: '#b91c1c', color: '#f43f5e', locked: !dreadlordUnlocked, desc: 'Lorde híbrido que domina tanto a lâmina flamejante quanto a magia abissal proibida.' }
+      { id: 'knight', name: 'ABYSSAL KNIGHT', evo: 'Evolução: Chaos Knight', str: 28, agi: 20, vit: 25, ene: 10, img: 'knight.jpg', ui: 'ui-knight.jpg', color: '#ef4444', locked: false, desc: 'Guerreiro de linha de frente especialista em cortes giratórios e armaduras pesadas.' },
+      { id: 'weaver', name: 'SHADOW WEAVER', evo: 'Evolução: Soul Reaper', str: 12, agi: 18, vit: 15, ene: 35, img: 'weaver.jpg', ui: 'ui-weaver.jpg', color: '#a855f7', locked: false, desc: 'Mestre das artes sombrias e invocações espectrais de longo alcance.' },
+      { id: 'huntress', name: 'SYLVAN HUNTRESS', evo: 'Evolução: Seraphic Archer', str: 18, agi: 32, vit: 18, ene: 15, img: 'huntress.jpg', ui: 'ui-huntress.jpg', color: '#22d3ee', locked: false, desc: 'Arqueira élfica ágil com disparos múltiplos e bênçãos celestiais.' },
+      { id: 'dreadlord', name: 'DREADLORD', evo: 'Classe Híbrida Secreta (Espada ou Cajado)', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord-blade.jpg', ui: 'ui-dread-blade.jpg', color: '#f43f5e', locked: !dreadlordUnlocked, desc: 'Lorde híbrido que domina tanto a lâmina flamejante quanto a magia abissal proibida.' }
     ];
 
     function getCutoutSprite(src) {
@@ -499,45 +495,45 @@
       document.getElementById('varStaff').classList.toggle('active', tipo === 'staff');
       CLASSES[3].img = tipo === 'blade' ? 'dreadlord-blade.jpg' : 'dreadlord-staff.jpg';
       CLASSES[3].ui = tipo === 'blade' ? 'ui-dread-blade.jpg' : 'ui-dread-staff.jpg';
-      CLASSES[3].border = tipo === 'blade' ? '#b91c1c' : '#0284c7';
       CLASSES[3].color = tipo === 'blade' ? '#f43f5e' : '#38bdf8';
-      document.getElementById('ornateDock').style.backgroundImage = `url('./${CLASSES[3].ui}')`;
-      document.getElementById('topBanner').style.borderColor = CLASSES[3].border;
+      document.getElementById('ornatePanel').style.backgroundImage = `url('./${CLASSES[3].ui}')`;
       dispararAtaque();
     }
 
     function selecionarClasse(idx, btn) {
       classeAtual = idx;
-      document.querySelectorAll('.class-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-hit').forEach(t => t.classList.remove('active'));
       if (btn) btn.classList.add('active');
 
       const h = CLASSES[idx];
       document.getElementById('heroName').textContent = h.name;
       document.getElementById('heroEvo').textContent = h.evo;
-      document.getElementById('ornateDock').style.backgroundImage = `url('./${h.ui}')`;
-      document.getElementById('topBanner').style.borderColor = h.border;
+      document.getElementById('ornatePanel').style.backgroundImage = `url('./${h.ui}')`;
 
       document.getElementById('heroStats').innerHTML =
-        `<div class="stat-cell"><b>FOR</b><span>${h.str}</span></div>` +
-        `<div class="stat-cell"><b>AGI</b><span>${h.agi}</span></div>` +
-        `<div class="stat-cell"><b>VIT</b><span>${h.vit}</span></div>` +
-        `<div class="stat-cell"><b>ENE</b><span>${h.ene}</span></div>`;
+        `<div class="stat-item"><b>FOR</b><span>${h.str}</span></div>` +
+        `<div class="stat-item"><b>AGI</b><span>${h.agi}</span></div>` +
+        `<div class="stat-item"><b>VIT</b><span>${h.vit}</span></div>` +
+        `<div class="stat-item"><b>ENE</b><span>${h.ene}</span></div>`;
 
       const isDreadlord = idx === 3;
-      document.getElementById('variantRow').style.display = isDreadlord ? 'grid' : 'none';
+      document.getElementById('variantRow').style.display = isDreadlord ? 'flex' : 'none';
       document.getElementById('lockBadge').style.display = h.locked ? 'block' : 'none';
 
-      const loreEl = document.getElementById('heroLore');
-      const enterBtn = document.getElementById('btnEnter');
-
       if (h.locked) {
-        loreEl.classList.add('secret-mode');
-        loreEl.innerHTML = `<span><b>🔒 BLOQUEADO:</b> Encontre a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para despertar o Dreadlord!</span>`;
+        document.getElementById('heroDesc').style.display = 'none';
+        document.getElementById('secretAlert').style.display = 'block';
+      } else {
+        document.getElementById('secretAlert').style.display = 'none';
+        document.getElementById('heroDesc').style.display = 'block';
+        document.getElementById('heroDesc').textContent = h.desc;
+      }
+
+      const enterBtn = document.getElementById('btnEnter');
+      if (h.locked) {
         enterBtn.classList.add('disabled');
         enterBtn.textContent = '🔒 BLOQUEADO';
       } else {
-        loreEl.classList.remove('secret-mode');
-        loreEl.textContent = h.desc;
         enterBtn.classList.remove('disabled');
         enterBtn.textContent = 'ENTRAR NO MUNDO';
       }
@@ -552,13 +548,13 @@
       const cl = CLASSES[classeAtual];
       const sp = getCutoutSprite(cl.img);
 
-      const idleBob = Math.sin(t * 0.004) * 3;
+      const idleBob = Math.sin(t * 0.004) * 3.5;
       let lungeX = 0, lungeY = 0, tilt = 0;
       if (attackTimer > 0) {
         const p = Math.sin((1 - attackTimer) * Math.PI);
-        lungeX = p * 20;
-        lungeY = -p * 10;
-        tilt = p * 0.08;
+        lungeX = p * 22;
+        lungeY = -p * 12;
+        tilt = p * 0.09;
         attackTimer = Math.max(0, attackTimer - 0.028);
       }
 
@@ -568,20 +564,20 @@
       hctx.save();
       hctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
       hctx.beginPath();
-      hctx.ellipse(footX, h * 0.945, w * 0.16, 9, 0, 0, Math.PI * 2);
+      hctx.ellipse(footX, h * 0.945, w * 0.16, 10, 0, 0, Math.PI * 2);
       hctx.fill();
 
-      const auraGrad = hctx.createRadialGradient(footX, h * 0.94, 4, footX, h * 0.94, w * 0.24);
+      const auraGrad = hctx.createRadialGradient(footX, h * 0.94, 4, footX, h * 0.94, w * 0.25);
       auraGrad.addColorStop(0, cl.color + '55');
       auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
       hctx.fillStyle = auraGrad;
       hctx.beginPath();
-      hctx.ellipse(footX, h * 0.945, w * 0.24, 15, 0, 0, Math.PI * 2);
+      hctx.ellipse(footX, h * 0.945, w * 0.25, 16, 0, 0, Math.PI * 2);
       hctx.fill();
       hctx.restore();
 
       if (sp.ready && sp.canvas) {
-        const spriteH = h * (cl.id === 'dreadlord' ? 0.92 : 0.85);
+        const spriteH = h * (cl.id === 'dreadlord' ? 0.92 : 0.86);
         const spriteW = spriteH * (sp.canvas.width / sp.canvas.height);
         hctx.save();
         hctx.translate(footX, footY + idleBob);
@@ -605,25 +601,25 @@
           hctx.shadowColor = cl.color;
           hctx.shadowBlur = 18;
           hctx.beginPath();
-          hctx.arc(footX + 10, footY - h * 0.44, w * 0.25, -0.9 + p * 0.6, 0.7 + p * 0.6);
+          hctx.arc(footX + 10, footY - h * 0.42, w * 0.26, -0.9 + p * 0.6, 0.7 + p * 0.6);
           hctx.stroke();
         } else if (cl.id === 'huntress') {
           for (let k = -1; k <= 1; k++) {
-            const ax = footX + 20 + p * (w * 0.34);
-            const ay = footY - h * 0.46 + k * (13 + p * 16);
+            const ax = footX + 20 + p * (w * 0.35);
+            const ay = footY - h * 0.45 + k * (14 + p * 18);
             hctx.strokeStyle = '#22d3ee';
             hctx.lineWidth = 3.5 * attackTimer;
             hctx.beginPath();
-            hctx.moveTo(ax - 26, ay - k * 4);
+            hctx.moveTo(ax - 28, ay - k * 4);
             hctx.lineTo(ax, ay);
             hctx.stroke();
           }
         } else {
-          const orbR = 14 + p * (w * 0.23);
+          const orbR = 14 + p * (w * 0.24);
           hctx.strokeStyle = cl.color;
           hctx.lineWidth = 5 * attackTimer;
           hctx.beginPath();
-          hctx.arc(footX, footY - h * 0.46, orbR, 0, Math.PI * 2);
+          hctx.arc(footX, footY - h * 0.45, orbR, 0, Math.PI * 2);
           hctx.stroke();
         }
         hctx.restore();

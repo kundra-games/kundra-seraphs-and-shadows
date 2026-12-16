@@ -6,328 +6,65 @@
   <title>KUNDRA: Seraphs & Shadows</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background: #07050d;
-      color: #f3e8ff;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    /* --- TELA 1: CAPA INICIAL --- */
-    .splash-screen {
-      position: fixed;
-      inset: 0;
-      background: #07050d url('./capa.jpg') no-repeat center center;
-      background-size: 100% 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding-bottom: 12vh;
-      z-index: 10;
-      transition: opacity 0.45s ease;
-    }
+    html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: #07050d; color: #f3e8ff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .splash-screen { position: fixed; inset: 0; background: #07050d url('./capa.jpg') no-repeat center center; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 12vh; z-index: 30; transition: opacity 0.4s; }
     .splash-screen.hidden { opacity: 0; pointer-events: none; }
-    canvas#fx {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .start-wrap {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      width: 92%;
-      max-width: 390px;
-    }
-    .btn-start {
-      width: 100%;
-      height: 112px;
-      border: none;
-      background: url('./btn-iniciar.png') no-repeat center center;
-      background-size: contain;
-      color: #fef08a;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      text-shadow: 0 2px 6px #000, 0 0 14px rgba(245, 158, 11, 0.9);
-      text-transform: uppercase;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-top: 10px;
-    }
-    .btn-start:active { transform: scale(0.96); }
-    .version-tag {
-      margin-top: 8px;
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: rgba(226, 232, 240, 0.7);
-      text-shadow: 0 1px 4px #000;
-    }
-
-    /* --- TELA 2: SANTUÁRIO DE SELEÇÃO --- */
-    .select-screen {
-      position: fixed;
-      inset: 0;
-      height: 100dvh;
-      background: #07050d url('./fundo-selecao.jpg') no-repeat center center;
-      background-size: 100% 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 8px 10px;
-      z-index: 5;
-    }
-
-    .top-banner {
-      width: 96%;
-      max-width: 420px;
-      text-align: center;
-      background: linear-gradient(180deg, rgba(16, 10, 30, 0.94) 0%, rgba(10, 6, 20, 0.88) 100%);
-      border: 1.5px solid #d97706;
-      box-shadow: inset 0 0 0 1px #451a03, 0 4px 14px rgba(0, 0, 0, 0.85);
-      border-radius: 8px;
-      padding: 6px 10px;
-      z-index: 3;
-      flex-shrink: 0;
-    }
-    .top-banner h2 {
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #fde047;
-      text-shadow: 0 2px 4px #000;
-    }
-    .top-banner .evo-line {
-      font-size: 10.5px;
-      color: #38bdf8;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    /* Palco Central do Personagem */
-    .pedestal-stage {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 2;
-    }
-    canvas#heroCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .lock-badge {
-      position: absolute;
-      top: 14%;
-      background: rgba(15, 6, 28, 0.92);
-      border: 1.5px solid #ef4444;
-      color: #fca5a5;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
-      display: none;
-    }
-
-    /* --- PAINEL ESCULPIDO TEMÁTICO (16:10 exato) --- */
-    .ornate-panel {
-      position: relative;
-      width: 98%;
-      max-width: 430px;
-      aspect-ratio: 16 / 10;
-      background-image: url('./ui-knight.jpg');
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      flex-shrink: 0;
-      z-index: 3;
-      filter: drop-shadow(0 -4px 16px rgba(0, 0, 0, 0.95));
-    }
-
-    /* 1. Linha de Atributos (FOR, AGI, VIT, ENE) - calibrada para dentro das placas */
-    .slot-stats {
-      position: absolute;
-      top: 10.2%;
-      left: 6.2%;
-      width: 87.6%;
-      height: 17.5%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2.2%;
-    }
-    .stat-cell {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 2px;
-      line-height: 1.05;
-    }
-    .stat-cell b {
-      font-size: 9px;
-      color: #e2e8f0;
-      letter-spacing: 0.8px;
-      text-shadow: 0 1px 3px #000;
-    }
-    .stat-cell span {
-      font-size: 12px;
-      font-weight: 900;
-      color: #fde047;
-      text-shadow: 0 1px 4px #000, 0 0 6px rgba(0,0,0,0.9);
-      margin-top: 1px;
-    }
-
-    /* 2. Caixa Central de Lore / Missão Secreta */
-    .slot-lore {
-      position: absolute;
-      top: 32.5%;
-      left: 7.5%;
-      width: 85%;
-      height: 25.5%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2px 6px;
-      overflow: hidden;
-    }
-    .lore-text {
-      font-size: 11px;
-      color: #f1f5f9;
-      line-height: 1.28;
-      text-shadow: 0 1px 3px #000;
-    }
-    .secret-text {
-      font-size: 10px;
-      color: #fecaca;
-      line-height: 1.24;
-      text-shadow: 0 1px 3px #000;
-      display: none;
-    }
-    .variant-pills {
-      display: none;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .v-pill {
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid #f59e0b;
-      background: rgba(15, 7, 30, 0.9);
-      color: #fde047;
-      font-size: 9.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .v-pill.active {
-      background: #991b1b;
-      border-color: #fef08a;
-      color: #fff;
-    }
-
-    /* 3. Linha das 4 Abas de Classe - alinhadas exatamente no centro de cada compartimento */
-    .slot-tabs {
-      position: absolute;
-      top: 61.5%;
-      left: 6.2%;
-      width: 87.6%;
-      height: 14.2%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2.2%;
-    }
-    .tab-hit {
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      border: none;
-      color: #cbd5e1;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      text-shadow: 0 1px 4px #000;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 1px;
-      white-space: nowrap;
-    }
-    .tab-hit.active {
-      color: #fef08a;
-      text-shadow: 0 0 8px rgba(253, 224, 71, 0.9), 0 1px 4px #000;
-    }
-    .tab-hit.secret { color: #fca5a5; }
-    .tab-hit.secret.active { color: #fff; text-shadow: 0 0 8px rgba(239, 68, 68, 0.95), 0 1px 4px #000; }
-
-    /* 4. Linha Inferior dos 2 Botões (GOLPE e ENTRAR NO MUNDO) - alinhamento milimétrico */
-    .slot-actions {
-      position: absolute;
-      top: 78.6%;
-      left: 6.2%;
-      width: 87.6%;
-      height: 14.0%;
-      display: flex;
-      gap: 2.4%;
-    }
-    .btn-hit-golpe {
-      width: 31.2%;
-      height: 100%;
-      background: transparent;
-      border: none;
-      color: #f3e8ff;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-shadow: 0 1px 4px #000;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-hit-golpe:active { transform: scale(0.95); }
-
-    .btn-hit-enter {
-      flex: 1;
-      height: 100%;
-      background: transparent;
-      border: none;
-      color: #fffbeb;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 1.4px;
-      text-shadow: 0 2px 5px #000, 0 0 10px rgba(0, 0, 0, 0.9);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-hit-enter:active { transform: scale(0.97); }
-    .btn-hit-enter.disabled {
-      color: #9ca3af;
-      cursor: not-allowed;
-    }
+    canvas#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .start-wrap { position: relative; z-index: 2; text-align: center; width: 92%; max-width: 390px; }
+    .btn-start { width: 100%; height: 112px; border: none; background: url('./btn-iniciar.png') no-repeat center center; background-size: contain; color: #fef08a; font-size: 16px; font-weight: 900; letter-spacing: 3px; text-shadow: 0 2px 6px #000, 0 0 14px rgba(245,158,11,0.9); text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; padding-top: 10px; }
+    .version-tag { margin-top: 6px; font-size: 11px; letter-spacing: 2px; color: rgba(226,232,240,0.75); text-shadow: 0 1px 4px #000; }
+    .select-screen { position: fixed; inset: 0; background: #07050d url('./fundo-selecao.jpg') no-repeat center center; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 10px 10px 12px; z-index: 20; transition: opacity 0.35s; }
+    .select-screen.hidden { opacity: 0; pointer-events: none; }
+    .top-banner { width: 100%; max-width: 400px; text-align: center; background: linear-gradient(180deg, rgba(16,10,30,0.92), rgba(10,6,20,0.75)); border: 1.5px solid #d97706; border-radius: 10px; padding: 6px 8px; }
+    .top-banner h2 { font-size: 17px; font-weight: 900; letter-spacing: 2px; color: #fde047; }
+    .top-banner .evo-line { font-size: 10.5px; color: #38bdf8; font-weight: 700; }
+    .pedestal-stage { position: relative; flex: 1; min-height: 150px; width: 100%; max-width: 410px; display: flex; align-items: flex-end; justify-content: center; }
+    canvas#heroCanvas { width: 100%; height: 100%; display: block; }
+    .lock-badge { position: absolute; top: 18%; background: rgba(15,6,28,0.92); border: 1.5px solid #ef4444; color: #fca5a5; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 900; display: none; }
+    .bottom-dock { width: 100%; max-width: 400px; background: linear-gradient(180deg, rgba(22,14,38,0.95), rgba(10,6,18,0.98)); border: 1.5px solid #d97706; border-radius: 12px; padding: 8px; }
+    .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: rgba(0,0,0,0.65); border: 1px solid #78350f; border-radius: 7px; padding: 5px 3px; text-align: center; margin-bottom: 6px; }
+    .stats-bar b { display: block; color: #d8b4fe; font-size: 9px; }
+    .stats-bar span { color: #fde047; font-weight: 900; font-size: 12px; }
+    .lore-box { font-size: 11px; color: #e2e8f0; text-align: center; margin-bottom: 6px; }
+    .secret-alert { background: rgba(127,29,29,0.55); border: 1px solid #ef4444; color: #fecaca; border-radius: 7px; padding: 5px 8px; font-size: 10px; margin-bottom: 6px; display: none; }
+    .sub-variant-row { display: none; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+    .variant-btn { padding: 5px; border-radius: 6px; border: 1px solid #7e22ce; background: #180d2c; color: #e9d5ff; font-size: 10.5px; font-weight: 800; }
+    .variant-btn.active { border-color: #f59e0b; background: #3b0764; color: #fde047; }
+    .tabs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+    .class-tab { background: #160c28; border: 1px solid #581c87; color: #cbd5e1; padding: 8px 2px; border-radius: 7px; font-size: 10.5px; font-weight: 800; }
+    .class-tab.active { border-color: #f59e0b; background: #3b0764; color: #fde047; }
+    .class-tab.secret-tab { border-color: #991b1b; color: #fca5a5; }
+    .action-row { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; }
+    .btn-preview { padding: 11px 4px; border-radius: 8px; border: 1.5px solid #a855f7; background: #2e1065; color: #f3e8ff; font-size: 11px; font-weight: 800; }
+    .btn-enter { padding: 11px 8px; border: 1.5px solid #fde047; border-radius: 8px; background: linear-gradient(180deg, #d97706, #92400e); color: #fff; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; }
+    .btn-enter.disabled { border-color: #52525b; background: #27272a; color: #71717a; }
+    /* --- TELA 3: MUNDO JOGÁVEL & HUD MU ONLINE --- */
+    .game-screen { position: fixed; inset: 0; background: #05030a; z-index: 10; display: none; }
+    canvas#worldCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    .top-hud { position: fixed; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 15; }
+    .map-pill { background: rgba(12,8,24,0.88); border: 1px solid #d97706; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: #fde047; }
+    .res-pill { background: rgba(12,8,24,0.88); border: 1px solid #7e22ce; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: #e9d5ff; }
+    .mu-hud { position: fixed; bottom: 0; left: 0; right: 0; height: 84px; background: linear-gradient(180deg, rgba(18,12,32,0.94), rgba(8,5,16,0.98)); border-top: 2px solid #b45309; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 15; }
+    .orb { width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #d97706; background: #140c1c; position: relative; overflow: hidden; box-shadow: inset 0 0 12px #000; flex-shrink: 0; }
+    .orb-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; transition: height 0.2s; }
+    .orb-hp .orb-fill { background: linear-gradient(180deg, #ef4444, #7f1d1d); }
+    .orb-mp .orb-fill { background: linear-gradient(180deg, #3b82f6, #1e3a8a); }
+    .orb-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px #000; }
+    .hud-center { flex: 1; padding: 0 8px; display: flex; flex-direction: column; gap: 5px; }
+    .xp-bar { width: 100%; height: 8px; background: #1f1633; border: 1px solid #78350f; border-radius: 4px; overflow: hidden; }
+    .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fde047); }
+    .skill-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .sk-btn { padding: 8px 2px; border-radius: 7px; border: 1.5px solid #d97706; background: #23133d; color: #fef08a; font-size: 10px; font-weight: 900; text-align: center; }
+    .sk-btn:active { transform: scale(0.94); }
+    .npc-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 25; }
+    .npc-box { width: 100%; max-width: 340px; background: #160d29; border: 2px solid #f59e0b; border-radius: 12px; padding: 14px; text-align: center; }
+    .npc-box h3 { color: #fde047; font-size: 16px; margin-bottom: 6px; }
+    .npc-box p { font-size: 12px; color: #e2e8f0; line-height: 1.4; margin-bottom: 12px; }
+    .npc-actions { display: flex; flex-direction: column; gap: 7px; }
+    .npc-act-btn { padding: 10px; border-radius: 8px; border: 1px solid #f59e0b; background: #3b0764; color: #fde047; font-weight: 800; font-size: 12px; }
   </style>
 </head>
 <body>
-
-  <!-- TELA 1: CAPA INICIAL -->
   <div class="splash-screen" id="splashScreen">
     <canvas id="fx"></canvas>
     <div class="start-wrap">
@@ -336,65 +73,72 @@
     </div>
   </div>
 
-  <!-- TELA 2: SANTUÁRIO DE SELEÇÃO -->
   <div class="select-screen" id="selectScreen">
-    <div class="top-banner" id="topBanner">
+    <div class="top-banner">
       <h2 id="heroName">ABYSSAL KNIGHT</h2>
       <div class="evo-line" id="heroEvo">Evolução: Chaos Knight</div>
     </div>
-
     <div class="pedestal-stage">
       <canvas id="heroCanvas"></canvas>
       <div class="lock-badge" id="lockBadge">🔒 MISSÃO SECRETA</div>
     </div>
-
-    <!-- PAINEL ESCULPIDO DINÂMICO -->
-    <div class="ornate-panel" id="ornatePanel">
-      <div class="slot-stats" id="heroStats"></div>
-
-      <div class="slot-lore">
-        <div class="lore-text" id="heroDesc"></div>
-        <div class="secret-text" id="secretAlert">
-          <b>🔒 BLOQUEADO:</b> Descubra a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para despertar o <b>Dreadlord</b>!
-        </div>
-        <div class="variant-pills" id="variantRow">
-          <button class="v-pill active" id="varBlade" onclick="trocarVarianteDreadlord('blade')">⚔️ Lâmina Carmesim</button>
-          <button class="v-pill" id="varStaff" onclick="trocarVarianteDreadlord('staff')">🔮 Arconte do Vazio</button>
-        </div>
+    <div class="bottom-dock">
+      <div class="stats-bar" id="heroStats"></div>
+      <div class="lore-box" id="heroDesc"></div>
+      <div class="secret-alert" id="secretAlert">
+        <b>🔒 CLASSE SECRETA BLOQUEADA:</b> Encontre a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para despertar o <b>Dreadlord</b>!
       </div>
-
-      <div class="slot-tabs">
-        <button class="tab-hit active" onclick="selecionarClasse(0, this)">Knight</button>
-        <button class="tab-hit" onclick="selecionarClasse(1, this)">Weaver</button>
-        <button class="tab-hit" onclick="selecionarClasse(2, this)">Huntress</button>
-        <button class="tab-hit secret" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
+      <div class="sub-variant-row" id="variantRow">
+        <button class="variant-btn active" id="varBlade" onclick="trocarVarianteDreadlord('blade')">⚔️ Lâmina Carmesim</button>
+        <button class="variant-btn" id="varStaff" onclick="trocarVarianteDreadlord('staff')">🔮 Arconte do Vazio</button>
       </div>
-
-      <div class="slot-actions">
-        <button class="btn-hit-golpe" onclick="dispararAtaque()">⚔️ GOLPE</button>
-        <button class="btn-hit-enter" id="btnEnter" onclick="entrarNoMundo()">ENTRAR NO MUNDO</button>
+      <div class="tabs-row">
+        <button class="class-tab active" onclick="selecionarClasse(0, this)">Knight</button>
+        <button class="class-tab" onclick="selecionarClasse(1, this)">Weaver</button>
+        <button class="class-tab" onclick="selecionarClasse(2, this)">Huntress</button>
+        <button class="class-tab secret-tab" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-preview" onclick="dispararAtaque()">⚔️ GOLPE</button>
+        <button class="btn-enter" id="btnEnter" onclick="entrarNoMundo()">ENTRAR NO MUNDO</button>
       </div>
     </div>
   </div>
 
+  <div class="game-screen" id="gameScreen">
+    <div class="top-hud">
+      <div class="map-pill" id="hudMap">🏰 AURÉLIA (Zona Segura)</div>
+      <div class="res-pill" id="hudStats">Lv.1 • 🪙 150</div>
+    </div>
+    <canvas id="worldCanvas"></canvas>
+    <div class="mu-hud">
+      <div class="orb orb-hp"><div class="orb-fill" id="hpFill"></div><div class="orb-txt" id="hpTxt">100/100</div></div>
+      <div class="hud-center">
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+        <div class="skill-row">
+          <button class="sk-btn" onclick="usarAtaqueBasico()">⚔️ ATQ</button>
+          <button class="sk-btn" onclick="usarHabilidade()">🔥 SKILL</button>
+          <button class="sk-btn" id="btnPotHp" onclick="usarPocaoHP()">🧪 HP (3)</button>
+          <button class="sk-btn" id="btnPotMp" onclick="usarPocaoMP()">💧 MP (3)</button>
+        </div>
+      </div>
+      <div class="orb orb-mp"><div class="orb-fill" id="mpFill"></div><div class="orb-txt" id="mpTxt">60/60</div></div>
+    </div>
+  </div>
+
+  <div class="npc-modal" id="npcModal">
+    <div class="npc-box">
+      <h3 id="npcTitle">NPC</h3>
+      <p id="npcMsg"></p>
+      <div class="npc-actions" id="npcActions"></div>
+    </div>
+  </div>
   <script>
     /* --- FX DA TELA INICIAL --- */
-    const c = document.getElementById('fx');
-    const ctx = c.getContext('2d');
+    const c = document.getElementById('fx'), ctx = c.getContext('2d');
     function resizeSplash() { c.width = window.innerWidth; c.height = window.innerHeight; }
-    window.addEventListener('resize', resizeSplash);
-    resizeSplash();
-
-    const sparks = Array.from({ length: 34 }, (_, i) => ({
-      x: Math.random() * c.width,
-      y: Math.random() * c.height,
-      r: 1 + Math.random() * 2.1,
-      vy: -(0.3 + Math.random() * 0.75),
-      vx: (Math.random() - 0.5) * 0.4,
-      gold: i % 2 === 0,
-      a: 0.3 + Math.random() * 0.65
-    }));
-
+    window.addEventListener('resize', resizeSplash); resizeSplash();
+    const sparks = Array.from({ length: 30 }, (_, i) => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: 1 + Math.random() * 2, vy: -(0.35 + Math.random() * 0.7), vx: (Math.random() - 0.5) * 0.4, gold: i % 2 === 0, a: 0.35 + Math.random() * 0.6 }));
     let splashActive = true;
     function loopSplash(t) {
       if (!splashActive) return;
@@ -402,243 +146,208 @@
       for (const s of sparks) {
         s.x += s.vx; s.y += s.vy;
         if (s.y < -10) { s.y = c.height + 10; s.x = Math.random() * c.width; }
-        ctx.fillStyle = s.gold ? `rgba(253, 224, 71, ${s.a})` : `rgba(192, 132, 252, ${s.a})`;
+        ctx.fillStyle = s.gold ? `rgba(253,224,71,${s.a})` : `rgba(192,132,252,${s.a})`;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
-      const w = c.width, h = c.height;
-      const gemX = w * 0.50, gemY = h * 0.415;
-      const slowPulse = 0.5 + 0.5 * Math.sin(t * 0.0014);
-      const gemRadius = (w * 0.085) + slowPulse * (w * 0.055);
-      ctx.save();
-      const gemGrad = ctx.createRadialGradient(gemX, gemY, 2, gemX, gemY, gemRadius);
-      gemGrad.addColorStop(0, `rgba(255, 225, 255, ${0.45 + slowPulse * 0.40})`);
-      gemGrad.addColorStop(0.35, `rgba(232, 121, 249, ${0.28 + slowPulse * 0.32})`);
-      gemGrad.addColorStop(1, 'rgba(168, 85, 247, 0)');
-      ctx.globalCompositeOperation = 'screen';
-      ctx.fillStyle = gemGrad;
-      ctx.beginPath(); ctx.arc(gemX, gemY, gemRadius, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+      const gemX = c.width * 0.5, gemY = c.height * 0.415, pulse = 0.5 + 0.5 * Math.sin(t * 0.0014), r = c.width * 0.085 + pulse * c.width * 0.05;
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      const g = ctx.createRadialGradient(gemX, gemY, 2, gemX, gemY, r);
+      g.addColorStop(0, `rgba(255,225,255,${0.45 + pulse * 0.4})`); g.addColorStop(0.5, `rgba(232,121,249,${0.25 + pulse * 0.25})`); g.addColorStop(1, 'rgba(168,85,247,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gemX, gemY, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       requestAnimationFrame(loopSplash);
     }
     requestAnimationFrame(loopSplash);
 
     function abrirSelecao() {
       document.getElementById('splashScreen').classList.add('hidden');
-      setTimeout(() => { splashActive = false; }, 500);
-      setTimeout(resizeHero, 50);
-      dispararAtaque();
+      setTimeout(() => { splashActive = false; }, 450);
+      resizeHero(); dispararAtaque();
     }
 
-    /* --- PALCO 2D PIXEL ART DO HERÓI NO SANTUÁRIO --- */
-    const hc = document.getElementById('heroCanvas');
-    const hctx = hc.getContext('2d');
-    function resizeHero() {
-      const rect = hc.parentElement.getBoundingClientRect();
-      hc.width = rect.width || window.innerWidth;
-      hc.height = rect.height || window.innerHeight * 0.52;
-    }
-    window.addEventListener('resize', resizeHero);
-    resizeHero();
+    /* --- SELEÇÃO DE CLASSES & RECORTE DE SPRITES --- */
+    const hc = document.getElementById('heroCanvas'), hctx = hc.getContext('2d');
+    function resizeHero() { const r = hc.parentElement.getBoundingClientRect(); hc.width = r.width || window.innerWidth; hc.height = r.height || 300; }
+    window.addEventListener('resize', resizeHero); resizeHero();
 
-    const dreadlordUnlocked = localStorage.getItem('kundra_dreadlord_unlocked') === '1';
-    let classeAtual = 0;
-    let dreadlordVariant = 'blade';
-    let attackTimer = 0;
     const spriteCache = {};
-
-    const CLASSES = [
-      { id: 'knight', name: 'ABYSSAL KNIGHT', evo: 'Evolução: Chaos Knight', str: 28, agi: 20, vit: 25, ene: 10, img: 'knight.jpg', ui: 'ui-knight.jpg', border: '#d97706', color: '#ef4444', locked: false, desc: 'Guerreiro de linha de frente especialista em cortes giratórios e armaduras pesadas.' },
-      { id: 'weaver', name: 'SHADOW WEAVER', evo: 'Evolução: Soul Reaper', str: 12, agi: 18, vit: 15, ene: 35, img: 'weaver.jpg', ui: 'ui-weaver.jpg', border: '#a855f7', color: '#c084fc', locked: false, desc: 'Mestre das artes sombrias e invocações espectrais de longo alcance.' },
-      { id: 'huntress', name: 'SYLVAN HUNTRESS', evo: 'Evolução: Seraphic Archer', str: 18, agi: 32, vit: 18, ene: 15, img: 'huntress.jpg', ui: 'ui-huntress.jpg', border: '#10b981', color: '#22d3ee', locked: false, desc: 'Arqueira élfica ágil com disparos múltiplos e bênçãos celestiais.' },
-      { id: 'dreadlord', name: 'DREADLORD', evo: 'Classe Híbrida Secreta (Espada ou Cajado)', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord-blade.jpg', ui: 'ui-dread-blade.jpg', border: '#ef4444', color: '#f43f5e', locked: !dreadlordUnlocked, desc: 'Lorde híbrido que domina tanto a lâmina flamejante quanto a magia abissal proibida.' }
-    ];
-
-    ['ui-knight.jpg', 'ui-weaver.jpg', 'ui-huntress.jpg', 'ui-dread-blade.jpg', 'ui-dread-staff.jpg'].forEach(u => {
-      const pre = new Image(); pre.src = u;
-    });
-
-    function getCutoutSprite(src) {
+    function getCutout(src) {
       if (spriteCache[src]) return spriteCache[src];
-      const entry = { ready: false, canvas: null };
-      spriteCache[src] = entry;
+      const entry = { ready: false, canvas: null }; spriteCache[src] = entry;
       const img = new Image();
       img.onload = () => {
-        const off = document.createElement('canvas');
-        off.width = img.width;
-        off.height = img.height;
-        const octx = off.getContext('2d');
-        octx.drawImage(img, 0, 0);
-        const data = octx.getImageData(0, 0, off.width, off.height);
-        const px = data.data;
+        const off = document.createElement('canvas'); off.width = img.width; off.height = img.height;
+        const octx = off.getContext('2d'); octx.drawImage(img, 0, 0);
+        const d = octx.getImageData(0, 0, off.width, off.height), px = d.data;
         for (let i = 0; i < px.length; i += 4) {
-          const r = px[i], g = px[i + 1], b = px[i + 2];
-          if (r > 238 && g > 238 && b > 238) {
-            px[i + 3] = 0;
-          } else if (r > 215 && g > 215 && b > 215) {
-            const avg = (r + g + b) / 3;
-            px[i + 3] = Math.round(((238 - avg) / 23) * 255);
-          }
+          if (px[i] > 235 && px[i + 1] > 235 && px[i + 2] > 235) px[i + 3] = 0;
+          else if (px[i] > 210 && px[i + 1] > 210 && px[i + 2] > 210) px[i + 3] = Math.round(((235 - (px[i] + px[i + 1] + px[i + 2]) / 3) / 25) * 255);
         }
-        octx.putImageData(data, 0, 0);
-        entry.canvas = off;
-        entry.ready = true;
+        octx.putImageData(d, 0, 0); entry.canvas = off; entry.ready = true;
       };
-      img.src = src;
-      return entry;
+      img.src = src; return entry;
     }
 
-    CLASSES.forEach(cl => getCutoutSprite(cl.img));
-    getCutoutSprite('dreadlord-staff.jpg');
+    const dreadlordUnlocked = localStorage.getItem('kundra_dreadlord_unlocked') === '1';
+    let classeAtual = 0, dreadlordVariant = 'blade', attackTimer = 0, selectActive = true;
+    const CLASSES = [
+      { id: 'knight', name: 'ABYSSAL KNIGHT', evo: 'Evolução: Chaos Knight', str: 28, agi: 20, vit: 25, ene: 10, img: 'knight.jpg', color: '#ef4444', locked: false, range: 62, desc: 'Guerreiro de linha de frente especialista em cortes giratórios e armaduras pesadas.' },
+      { id: 'weaver', name: 'SHADOW WEAVER', evo: 'Evolução: Soul Reaper', str: 12, agi: 18, vit: 15, ene: 35, img: 'weaver.jpg', color: '#a855f7', locked: false, range: 175, desc: 'Mestre das artes sombrias e invocações espectrais de longo alcance.' },
+      { id: 'huntress', name: 'SYLVAN HUNTRESS', evo: 'Evolução: Seraphic Archer', str: 18, agi: 32, vit: 18, ene: 15, img: 'huntress.jpg', color: '#22d3ee', locked: false, range: 195, desc: 'Arqueira élfica ágil com disparos múltiplos e bênçãos celestiais.' },
+      { id: 'dreadlord', name: 'DREADLORD', evo: 'Classe Híbrida Secreta (Espada ou Cajado)', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord-blade.jpg', color: '#f43f5e', locked: !dreadlordUnlocked, range: 110, desc: 'Lorde híbrido que domina tanto a lâmina flamejante quanto a magia abissal proibida.' }
+    ];
+    CLASSES.forEach(cl => getCutout(cl.img)); getCutout('dreadlord-staff.jpg');
 
-    function dispararAtaque() {
-      attackTimer = 1.0;
-    }
-
+    function dispararAtaque() { attackTimer = 1.0; }
     function trocarVarianteDreadlord(tipo) {
       dreadlordVariant = tipo;
       document.getElementById('varBlade').classList.toggle('active', tipo === 'blade');
       document.getElementById('varStaff').classList.toggle('active', tipo === 'staff');
       CLASSES[3].img = tipo === 'blade' ? 'dreadlord-blade.jpg' : 'dreadlord-staff.jpg';
-      CLASSES[3].ui = tipo === 'blade' ? 'ui-dread-blade.jpg' : 'ui-dread-staff.jpg';
       CLASSES[3].color = tipo === 'blade' ? '#f43f5e' : '#38bdf8';
-      CLASSES[3].border = tipo === 'blade' ? '#ef4444' : '#38bdf8';
-      document.getElementById('ornatePanel').style.backgroundImage = `url('./${CLASSES[3].ui}')`;
-      document.getElementById('topBanner').style.borderColor = CLASSES[3].border;
       dispararAtaque();
     }
-
     function selecionarClasse(idx, btn) {
       classeAtual = idx;
-      document.querySelectorAll('.tab-hit').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.class-tab').forEach(t => t.classList.remove('active'));
       if (btn) btn.classList.add('active');
-
       const h = CLASSES[idx];
       document.getElementById('heroName').textContent = h.name;
       document.getElementById('heroEvo').textContent = h.evo;
-      document.getElementById('ornatePanel').style.backgroundImage = `url('./${h.ui}')`;
-      document.getElementById('topBanner').style.borderColor = h.border;
-
-      document.getElementById('heroStats').innerHTML =
-        `<div class="stat-cell"><b>FOR</b><span>${h.str}</span></div>` +
-        `<div class="stat-cell"><b>AGI</b><span>${h.agi}</span></div>` +
-        `<div class="stat-cell"><b>VIT</b><span>${h.vit}</span></div>` +
-        `<div class="stat-cell"><b>ENE</b><span>${h.ene}</span></div>`;
-
-      const isDreadlord = idx === 3;
-      document.getElementById('variantRow').style.display = isDreadlord ? 'flex' : 'none';
-      document.getElementById('heroDesc').style.display = h.locked ? 'none' : 'block';
       document.getElementById('heroDesc').textContent = h.desc;
+      document.getElementById('heroStats').innerHTML = `<div><b>FORÇA</b><span>${h.str}</span></div><div><b>AGILIDADE</b><span>${h.agi}</span></div><div><b>VITALIDADE</b><span>${h.vit}</span></div><div><b>ENERGIA</b><span>${h.ene}</span></div>`;
+      document.getElementById('variantRow').style.display = idx === 3 ? 'grid' : 'none';
       document.getElementById('secretAlert').style.display = h.locked ? 'block' : 'none';
       document.getElementById('lockBadge').style.display = h.locked ? 'block' : 'none';
-
-      const enterBtn = document.getElementById('btnEnter');
-      if (h.locked) {
-        enterBtn.classList.add('disabled');
-        enterBtn.textContent = '🔒 BLOQUEADO';
-      } else {
-        enterBtn.classList.remove('disabled');
-        enterBtn.textContent = 'ENTRAR NO MUNDO';
-      }
-
+      const eb = document.getElementById('btnEnter');
+      eb.classList.toggle('disabled', h.locked);
+      eb.textContent = h.locked ? '🔒 BLOQUEADO' : 'ENTRAR NO MUNDO';
       dispararAtaque();
     }
-
     function loopHero(t) {
-      const w = hc.width, h = hc.height;
-      hctx.clearRect(0, 0, w, h);
-
-      const cl = CLASSES[classeAtual];
-      const sp = getCutoutSprite(cl.img);
-
-      const idleBob = Math.sin(t * 0.004) * 3.5;
-      let lungeX = 0, lungeY = 0, tilt = 0;
-      if (attackTimer > 0) {
-        const p = Math.sin((1 - attackTimer) * Math.PI);
-        lungeX = p * 22;
-        lungeY = -p * 12;
-        tilt = p * 0.09;
-        attackTimer = Math.max(0, attackTimer - 0.028);
-      }
-
-      const footX = w * 0.5 + lungeX;
-      const footY = h * 0.94 + lungeY;
-
-      hctx.save();
-      hctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
-      hctx.beginPath();
-      hctx.ellipse(footX, h * 0.945, w * 0.16, 9, 0, 0, Math.PI * 2);
-      hctx.fill();
-
-      const auraGrad = hctx.createRadialGradient(footX, h * 0.94, 4, footX, h * 0.94, w * 0.25);
-      auraGrad.addColorStop(0, cl.color + '55');
-      auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      hctx.fillStyle = auraGrad;
-      hctx.beginPath();
-      hctx.ellipse(footX, h * 0.945, w * 0.25, 15, 0, 0, Math.PI * 2);
-      hctx.fill();
-      hctx.restore();
-
+      if (!selectActive) return;
+      const w = hc.width, h = hc.height; hctx.clearRect(0, 0, w, h);
+      const cl = CLASSES[classeAtual], sp = getCutout(cl.img), bob = Math.sin(t * 0.004) * 3;
+      let lx = 0, ly = 0;
+      if (attackTimer > 0) { const p = Math.sin((1 - attackTimer) * Math.PI); lx = p * 20; ly = -p * 10; attackTimer = Math.max(0, attackTimer - 0.03); }
+      const fx = w * 0.5 + lx, fy = h * 0.92 + ly;
+      hctx.fillStyle = 'rgba(0,0,0,0.6)'; hctx.beginPath(); hctx.ellipse(fx, h * 0.93, w * 0.15, 9, 0, 0, Math.PI * 2); hctx.fill();
       if (sp.ready && sp.canvas) {
-        const spriteH = h * (cl.id === 'dreadlord' ? 0.92 : 0.85);
-        const spriteW = spriteH * (sp.canvas.width / sp.canvas.height);
+        const sh = h * 0.84, sw = sh * (sp.canvas.width / sp.canvas.height);
         hctx.save();
-        hctx.translate(footX, footY + idleBob);
-        hctx.rotate(tilt);
-        if (cl.locked) {
-          hctx.filter = 'brightness(0.14) contrast(1.4) drop-shadow(0 0 10px rgba(239,68,68,0.65))';
-        } else {
-          hctx.filter = `drop-shadow(0 0 12px ${cl.color}66)`;
-        }
-        hctx.drawImage(sp.canvas, -spriteW * 0.5, -spriteH, spriteW, spriteH);
+        if (cl.locked) hctx.filter = 'brightness(0.14) contrast(1.4) drop-shadow(0 0 10px rgba(239,68,68,0.7))';
+        hctx.drawImage(sp.canvas, fx - sw * 0.5, fy - sh + bob, sw, sh);
         hctx.restore();
       }
-
-      if (attackTimer > 0.05) {
-        const p = 1 - attackTimer;
-        hctx.save();
-        hctx.globalCompositeOperation = 'screen';
-        if (cl.id === 'knight' || (cl.id === 'dreadlord' && dreadlordVariant === 'blade')) {
-          hctx.strokeStyle = cl.color;
-          hctx.lineWidth = 8 * attackTimer;
-          hctx.shadowColor = cl.color;
-          hctx.shadowBlur = 18;
-          hctx.beginPath();
-          hctx.arc(footX + 10, footY - h * 0.44, w * 0.26, -0.9 + p * 0.6, 0.7 + p * 0.6);
-          hctx.stroke();
-        } else if (cl.id === 'huntress') {
-          for (let k = -1; k <= 1; k++) {
-            const ax = footX + 20 + p * (w * 0.35);
-            const ay = footY - h * 0.46 + k * (14 + p * 18);
-            hctx.strokeStyle = '#22d3ee';
-            hctx.lineWidth = 3.5 * attackTimer;
-            hctx.beginPath();
-            hctx.moveTo(ax - 28, ay - k * 4);
-            hctx.lineTo(ax, ay);
-            hctx.stroke();
-          }
-        } else {
-          const orbR = 14 + p * (w * 0.24);
-          hctx.strokeStyle = cl.color;
-          hctx.lineWidth = 5 * attackTimer;
-          hctx.beginPath();
-          hctx.arc(footX, footY - h * 0.46, orbR, 0, Math.PI * 2);
-          hctx.stroke();
-        }
-        hctx.restore();
-      }
-
       requestAnimationFrame(loopHero);
     }
     requestAnimationFrame(loopHero);
+    selecionarClasse(0);
+
+    /* --- MUNDO JOGÁVEL: AURÉLIA & FLORESTA AMALDIÇOADA --- */
+    const wc = document.getElementById('worldCanvas'), wctx = wc.getContext('2d');
+    const bgTown = new Image(); bgTown.src = 'cidade-aurelia.jpg';
+    const bgForest = new Image(); bgForest.src = 'floresta-aurelia.jpg';
+
+    const NPCS = [
+      { name: 'Garrick (Ferreiro)', x: 255, y: 540, img: 'npc-ferreiro.jpg', role: 'forge' },
+      { name: 'Lyra (Poções)', x: 645, y: 540, img: 'npc-pocoes.jpg', role: 'potions' },
+      { name: 'Vaelen (Mestre Arcano)', x: 635, y: 890, img: 'npc-mago.jpg', role: 'quest' }
+    ];
+    NPCS.forEach(n => getCutout(n.img));
+
+    const MOB_TYPES = [
+      { name: 'Hollow Crawler', lv: 1, hp: 55, atk: 6, xp: 25, gold: 18, img: 'mob-crawler.jpg', size: 68 },
+      { name: 'Blighted Hound', lv: 5, hp: 110, atk: 12, xp: 50, gold: 35, img: 'mob-hound.jpg', size: 76 },
+      { name: 'Gravebound Warrior', lv: 12, hp: 210, atk: 20, xp: 95, gold: 70, img: 'mob-warrior.jpg', size: 86 },
+      { name: 'Dire Cleaver', lv: 20, hp: 420, atk: 34, xp: 220, gold: 180, img: 'mob-cleaver.jpg', size: 105 }
+    ];
+    MOB_TYPES.forEach(m => getCutout(m.img));
+
+    const W = 900, H = 1600;
+    const G = {
+      active: false, map: 'town',
+      player: { x: 450, y: 820, hp: 120, maxHp: 120, mp: 70, maxMp: 70, lv: 1, xp: 0, xpNext: 100, gold: 150, potHp: 3, potMp: 3, weaponLv: 1, atk: 18, dir: 1, swing: 0 },
+      mobs: [], fx: [], texts: [], joy: { active: false, sx: 0, sy: 0, dx: 0, dy: 0 }
+    };
 
     function entrarNoMundo() {
-      const h = CLASSES[classeAtual];
-      if (h.locked) return;
-      alert(`Herói escolhido: ${h.name}!
-Próximo passo: Criar a primeira arena 2D com os Globos de Vida/Mana e monstros!`);
+      const cl = CLASSES[classeAtual];
+      if (cl.locked) return;
+      selectActive = false;
+      document.getElementById('selectScreen').classList.add('hidden');
+      document.getElementById('gameScreen').style.display = 'block';
+      wc.width = window.innerWidth; wc.height = window.innerHeight;
+      G.active = true;
+      G.player.maxHp = 80 + cl.vit * 2; G.player.hp = G.player.maxHp;
+      G.player.maxMp = 40 + cl.ene * 2; G.player.mp = G.player.maxMp;
+      G.player.atk = Math.round((cl.str + cl.agi + cl.ene) * 0.45);
+      atualizarHUD();
+      requestAnimationFrame(loopWorld);
     }
 
-    selecionarClasse(0);
-  </script>
-</body>
-</html>
+    function trocarMapa(novo) {
+      G.map = novo; G.mobs = []; G.fx = [];
+      if (novo === 'forest') {
+        G.player.x = 450; G.player.y = 1360;
+        document.getElementById('hudMap').textContent = '🌲 FLORESTA AMALDIÇOADA';
+        const spawns = [, [0, 560, 1100], [0, 420, 960],
+, [1, 610, 790], [1, 470, 660],
+, [2, 580, 470], [3, 450, 260]
+        ];
+        spawns.forEach(([tIdx, mx, my]) => {
+          const mt = MOB_TYPES[tIdx];
+          G.mobs.push({ ...mt, tIdx, x: mx, y: my, homeX: mx, homeY: my, maxHp: mt.hp, cd: 0, deadTimer: 0 });
+        });
+      } else {
+trocarMapa('town'); addText(p.x, p.y - 60, 'Ressuscitado em Aurélia!', '#38bdf8'); }
+atualizarHUD();
+}
+if (m.cd > 0) m.cd--;
+const sp = getCutout(m.img);
+wctx.fillStyle = 'rgba(0,0,0,0.5)'; wctx.beginPath(); wctx.ellipse(m.x, m.y, 24, 8, 0, 0, Math.PI * 2); wctx.fill();
+if (sp.ready) {
+const sh = m.size, sw = sh * (sp.canvas.width / sp.canvas.height);
+wctx.drawImage(sp.canvas, m.x - sw * 0.5, m.y - sh, sw, sh);
+}
+// Barra de HP do Monstro
+wctx.fillStyle = '#18181b'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52, 5);
+wctx.fillStyle = '#ef4444'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52 * (m.hp / m.maxHp), 5);
+wctx.fillStyle = '#fca5a5'; wctx.font = 'bold 10px sans-serif';
+wctx.fillText(${m.name} Lv.${m.lv}, m.x, m.y - m.size - 16);
+}
+}
+// Desenha o Herói
+const hsp = getCutout(cl.img);
+wctx.fillStyle = 'rgba(0,0,0,0.55)'; wctx.beginPath(); wctx.ellipse(p.x, p.y, 22, 7, 0, 0, Math.PI * 2); wctx.fill();
+if (hsp.ready) {
+const sh = 82, sw = sh * (hsp.canvas.width / hsp.canvas.height);
+wctx.save();
+wctx.translate(p.x, p.y - (p.swing > 0 ? 6 : 0));
+wctx.scale(p.dir, 1);
+wctx.drawImage(hsp.canvas, -sw * 0.5, -sh, sw, sh);
+wctx.restore();
+}
+// Ondas de Golpe
+for (let i = G.fx.length - 1; i >= 0; i--) {
+const f = G.fx[i]; f.life--;
+wctx.strokeStyle = f.color; wctx.lineWidth = 3;
+wctx.beginPath(); wctx.arc(f.x, f.y, f.r * (1 - f.life / 16), 0, Math.PI * 2); wctx.stroke();
+if (f.life <= 0) G.fx.splice(i, 1);
+}
+// Números Flutuantes
+for (let i = G.texts.length - 1; i >= 0; i--) {
+const tx = G.texts[i]; tx.y -= 0.7; tx.life--;
+wctx.fillStyle = tx.color; wctx.font = 'bold 12px sans-serif';
+wctx.fillText(tx.txt, tx.x, tx.y);
+if (tx.life <= 0) G.texts.splice(i, 1);
+}
+wctx.restore();
+// Desenha Analógico Virtual na tela ao tocar
+if (G.joy.active) {
+wctx.strokeStyle = 'rgba(253, 224, 71, 0.45)'; wctx.lineWidth = 2;
+wctx.beginPath(); wctx.arc(G.joy.sx, G.joy.sy, 42, 0, Math.PI * 2); wctx.stroke();
+wctx.fillStyle = 'rgba(245, 158, 11, 0.65)';
+wctx.beginPath(); wctx.arc(G.joy.sx + G.joy.dx * 35, G.joy.sy + G.joy.dy * 35, 16, 0, Math.PI * 2); wctx.fill();
+}
+requestAnimationFrame(loopWorld);
+}

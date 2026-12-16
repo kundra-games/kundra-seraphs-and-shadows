@@ -364,49 +364,144 @@
     wc.addEventListener('touchmove', e => { if (!G.joy.active) return; e.preventDefault(); const t = e.touches[0], vx = t.clientX - G.joy.sx, vy = t.clientY - G.joy.sy, dist = Math.hypot(vx, vy) || 1; G.joy.dx = (vx / dist) * Math.min(dist, 45) / 45; G.joy.dy = (vy / dist) * Math.min(dist, 45) / 45; }, { passive: false });
     wc.addEventListener('touchend', () => { G.joy.active = false; G.joy.dx = 0; G.joy.dy = 0; });
 
-    function loopWorld() {
+        function isWalkable(map, x, y) {
+      if (map === 'town') {
+        if (Math.hypot(x - 450, y - 780) < 95) return false; // Fonte central
+        if (x < 330 && y < 650 && y > 430) return false; // Forja do Ferreiro
+        if (x > 570 && y < 650 && y > 430) return false; // Tenda de Poções
+        if (x < 330 && y > 820 && y < 1080) return false; // Casa esquerda
+        if (x > 570 && y > 820 && y < 1080) return false; // Tenda direita
+        if (y < 210 || y > 1360 || x < 160 || x > 740) return false; // Muralhas
+        return true;
+      } else {
+        if (y < 200 || y > 1450 || x < 140 || x > 760) return false;
+        return true;
+      }
+    }
+
+    const dust = [];
+    function spawnDust(x, y) {
+      if (Math.random() < 0.35) dust.push({ x: x + (Math.random() - 0.5) * 14, y, r: 2 + Math.random() * 2.5, life: 18 });
+    }
+
+    function loopWorld(t) {
       if (!G.active) return;
       const p = G.player, cl = CLASSES[classeAtual];
-      if (G.joy.active) { p.x = Math.max(110, Math.min(W - 110, p.x + G.joy.dx * 3.8)); p.y = Math.max(180, Math.min(H - 160, p.y + G.joy.dy * 3.8)); if (Math.abs(G.joy.dx) > 0.1) p.dir = G.joy.dx > 0 ? 1 : -1; }
-      if (p.swing > 0) p.swing--;
-      if (G.map === 'town' && p.y < 235 && Math.abs(p.x - 450) < 95) trocarMapa('forest');
-      else if (G.map === 'forest' && p.y > 1420 && Math.abs(p.x - 450) < 95) trocarMapa('town');
+      let moving = false;
 
-      const zoom = 1.45, camX = Math.max(0, Math.min(W - wc.width / zoom, p.x - (wc.width / zoom) * 0.5)), camY = Math.max(0, Math.min(H - wc.height / zoom, p.y - (wc.height / zoom) * 0.5));
-      wctx.clearRect(0, 0, wc.width, wc.height); wctx.save(); wctx.scale(zoom, zoom); wctx.translate(-camX, -camY);
-      const bg = G.map === 'town' ? bgTown : bgForest; if (bg.complete) wctx.drawImage(bg, 0, 0, W, H);
-      wctx.fillStyle = 'rgba(253,224,71,0.85)'; wctx.font = 'bold 13px sans-serif'; wctx.textAlign = 'center';
-      wctx.fillText(G.map === 'town' ? '▲ SAÍDA: FLORESTA AMALDIÇOADA ▲' : '▼ VOLTAR PARA AURÉLIA ▼', 450, G.map === 'town' ? 220 : 1435);
+      if (G.joy.active && (Math.abs(G.joy.dx) > 0.08 || Math.abs(G.joy.dy) > 0.08)) {
+        moving = true;
+        const nx = p.x + G.joy.dx * 4.0;
+        const ny = p.y + G.joy.dy * 4.0;
+        if (isWalkable(G.map, nx, p.y)) p.x = nx;
+        if (isWalkable(G.map, p.x, ny)) p.y = ny;
+        if (Math.abs(G.joy.dx) > 0.1) p.dir = G.joy.dx > 0 ? 1 : -1;
+        spawnDust(p.x, p.y);
+      }
+      if (p.swing > 0) p.swing--;
+
+      if (G.map === 'town' && p.y < 245 && Math.abs(p.x - 450) < 95) trocarMapa('forest');
+      else if (G.map === 'forest' && p.y > 1400 && Math.abs(p.x - 450) < 95) trocarMapa('town');
+
+      const zoom = 1.65;
+      const camX = Math.max(0, Math.min(W - wc.width / zoom, p.x - (wc.width / zoom) * 0.5));
+      const camY = Math.max(0, Math.min(H - wc.height / zoom, p.y - (wc.height / zoom) * 0.5));
+
+      wctx.clearRect(0, 0, wc.width, wc.height);
+      wctx.save();
+      wctx.scale(zoom, zoom);
+      wctx.translate(-camX, -camY);
+
+      const bg = G.map === 'town' ? bgTown : bgForest;
+      if (bg.complete) wctx.drawImage(bg, 0, 0, W, H);
+
+      wctx.fillStyle = 'rgba(253,224,71,0.9)'; wctx.font = 'bold 12px sans-serif'; wctx.textAlign = 'center';
+      wctx.fillText(G.map === 'town' ? '▲ SAÍDA: FLORESTA AMALDIÇOADA ▲' : '▼ VOLTAR PARA AURÉLIA ▼', 450, G.map === 'town' ? 230 : 1425);
+
+      for (let i = dust.length - 1; i >= 0; i--) {
+        const d = dust[i]; d.life--; d.y -= 0.3;
+        wctx.fillStyle = `rgba(203,213,225,${d.life / 30})`;
+        wctx.beginPath(); wctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); wctx.fill();
+        if (d.life <= 0) dust.splice(i, 1);
+      }
 
       if (G.map === 'town') {
         for (const n of NPCS) {
-          const sp = getCutout(n.img);
-          wctx.fillStyle = 'rgba(0,0,0,0.45)'; wctx.beginPath(); wctx.ellipse(n.x, n.y, 22, 7, 0, 0, Math.PI * 2); wctx.fill();
-          if (sp.ready) { const sh = 78, sw = sh * (sp.canvas.width / sp.canvas.height); wctx.drawImage(sp.canvas, n.x - sw * 0.5, n.y - sh, sw, sh); }
-          wctx.fillStyle = '#fde047'; wctx.font = 'bold 11px sans-serif'; wctx.fillText(n.name, n.x, n.y - 82);
+          const sp = getCutout(n.img), nbob = Math.sin(t * 0.004 + n.x) * 2;
+          wctx.fillStyle = 'rgba(0,0,0,0.48)'; wctx.beginPath(); wctx.ellipse(n.x, n.y, 22, 7, 0, 0, Math.PI * 2); wctx.fill();
+          if (sp.ready) { const sh = 80, sw = sh * (sp.canvas.width / sp.canvas.height); wctx.drawImage(sp.canvas, n.x - sw * 0.5, n.y - sh + nbob, sw, sh); }
+          wctx.fillStyle = '#fde047'; wctx.font = 'bold 11px sans-serif'; wctx.fillText(n.name, n.x, n.y - 84);
         }
       } else {
         for (const m of G.mobs) {
           if (m.deadTimer > 0) { m.deadTimer--; if (m.deadTimer === 0) { m.hp = m.maxHp; m.x = m.homeX; m.y = m.homeY; } continue; }
+          if (!m.prevHp) m.prevHp = m.hp;
+          if (m.hp < m.prevHp) { m.hurt = 8; m.prevHp = m.hp; }
+          if (m.hurt > 0) m.hurt--;
+
           const dist = Math.hypot(p.x - m.x, p.y - m.y);
-          if (dist < 220 && dist > 45) { m.x += ((p.x - m.x) / dist) * 1.45; m.y += ((p.y - m.y) / dist) * 1.45; }
-          else if (dist <= 48 && m.cd <= 0) { m.cd = 65; p.hp = Math.max(0, p.hp - m.atk); addText(p.x, p.y - 45, `-${m.atk}`, '#ef4444'); if (p.hp <= 0) { p.hp = p.maxHp; trocarMapa('town'); addText(p.x, p.y - 60, 'Ressuscitado em Aurélia!', '#38bdf8'); } atualizarHUD(); }
+          let mWalk = 0;
+          if (dist < 230 && dist > 48) {
+            const vx = (p.x - m.x) / dist, vy = (p.y - m.y) / dist;
+            m.x += vx * 1.55; m.y += vy * 1.55;
+            m.dir = vx >= 0 ? 1 : -1;
+            mWalk = Math.abs(Math.sin(t * 0.015 + m.x)) * 5;
+          } else if (dist <= 50 && m.cd <= 0) {
+            m.cd = 60; m.lunge = 10; p.hp = Math.max(0, p.hp - m.atk);
+            addText(p.x, p.y - 45, `-${m.atk}`, '#ef4444');
+            if (p.hp <= 0) { p.hp = p.maxHp; trocarMapa('town'); addText(p.x, p.y - 60, 'Ressuscitado em Aurélia!', '#38bdf8'); }
+            atualizarHUD();
+          }
           if (m.cd > 0) m.cd--;
+          if (m.lunge > 0) m.lunge--;
+
           const sp = getCutout(m.img);
-          wctx.fillStyle = 'rgba(0,0,0,0.5)'; wctx.beginPath(); wctx.ellipse(m.x, m.y, 24, 8, 0, 0, Math.PI * 2); wctx.fill();
-          if (sp.ready) { const sh = m.size, sw = sh * (sp.canvas.width / sp.canvas.height); wctx.drawImage(sp.canvas, m.x - sw * 0.5, m.y - sh, sw, sh); }
+          wctx.fillStyle = 'rgba(0,0,0,0.52)'; wctx.beginPath(); wctx.ellipse(m.x, m.y, 24, 8, 0, 0, Math.PI * 2); wctx.fill();
+          if (sp.ready) {
+            const sh = m.size, sw = sh * (sp.canvas.width / sp.canvas.height);
+            wctx.save();
+            wctx.translate(m.x + (m.lunge ? m.dir * 8 : 0), m.y - mWalk);
+            wctx.scale(m.dir || 1, 1);
+            if (m.hurt > 0) wctx.filter = 'brightness(2.2) sepia(1) hue-rotate(-50deg)';
+            wctx.drawImage(sp.canvas, -sw * 0.5, -sh, sw, sh);
+            wctx.restore();
+          }
           wctx.fillStyle = '#18181b'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52, 5);
           wctx.fillStyle = '#ef4444'; wctx.fillRect(m.x - 26, m.y - m.size - 12, 52 * (m.hp / m.maxHp), 5);
           wctx.fillStyle = '#fca5a5'; wctx.font = 'bold 10px sans-serif'; wctx.fillText(`${m.name} Lv.${m.lv}`, m.x, m.y - m.size - 16);
         }
       }
 
+      // Desenho do Herói com ciclo de passo, inclinação e avanço de ataque
       const hsp = getCutout(cl.img);
-      wctx.fillStyle = 'rgba(0,0,0,0.55)'; wctx.beginPath(); wctx.ellipse(p.x, p.y, 22, 7, 0, 0, Math.PI * 2); wctx.fill();
-      if (hsp.ready) { const sh = 82, sw = sh * (hsp.canvas.width / hsp.canvas.height); wctx.save(); wctx.translate(p.x, p.y - (p.swing > 0 ? 6 : 0)); wctx.scale(p.dir, 1); wctx.drawImage(hsp.canvas, -sw * 0.5, -sh, sw, sh); wctx.restore(); }
+      const stepBounce = moving ? Math.abs(Math.sin(t * 0.018)) * 6 : Math.sin(t * 0.004) * 2;
+      const runTilt = moving ? p.dir * 0.08 : 0;
+      const attackLunge = p.swing > 0 ? p.dir * Math.sin((p.swing / 14) * Math.PI) * 14 : 0;
 
-      for (let i = G.fx.length - 1; i >= 0; i--) { const f = G.fx[i]; f.life--; wctx.strokeStyle = f.color; wctx.lineWidth = 3; wctx.beginPath(); wctx.arc(f.x, f.y, f.r * (1 - f.life / 16), 0, Math.PI * 2); wctx.stroke(); if (f.life <= 0) G.fx.splice(i, 1); }
-      for (let i = G.texts.length - 1; i >= 0; i--) { const tx = G.texts[i]; tx.y -= 0.7; tx.life--; wctx.fillStyle = tx.color; wctx.font = 'bold 12px sans-serif'; wctx.fillText(tx.txt, tx.x, tx.y); if (tx.life <= 0) G.texts.splice(i, 1); }
+      wctx.fillStyle = 'rgba(0,0,0,0.58)'; wctx.beginPath(); wctx.ellipse(p.x, p.y, 23, 7.5, 0, 0, Math.PI * 2); wctx.fill();
+      if (hsp.ready) {
+        const sh = 86, sw = sh * (hsp.canvas.width / hsp.canvas.height);
+        wctx.save();
+        wctx.translate(p.x + attackLunge, p.y - stepBounce);
+        wctx.rotate(runTilt);
+        wctx.scale(p.dir, 1);
+        wctx.drawImage(hsp.canvas, -sw * 0.5, -sh, sw, sh);
+        wctx.restore();
+      }
+
+      for (let i = G.fx.length - 1; i >= 0; i--) {
+        const f = G.fx[i]; f.life--;
+        wctx.save();
+        wctx.strokeStyle = f.color; wctx.lineWidth = 4; wctx.shadowColor = f.color; wctx.shadowBlur = 12;
+        wctx.beginPath(); wctx.arc(f.x, f.y, f.r * (1 - f.life / 16), -0.6, Math.PI * 1.4); wctx.stroke();
+        wctx.restore();
+        if (f.life <= 0) G.fx.splice(i, 1);
+      }
+      for (let i = G.texts.length - 1; i >= 0; i--) {
+        const tx = G.texts[i]; tx.y -= 0.75; tx.life--;
+        wctx.fillStyle = tx.color; wctx.font = 'bold 12px sans-serif'; wctx.fillText(tx.txt, tx.x, tx.y);
+        if (tx.life <= 0) G.texts.splice(i, 1);
+      }
       wctx.restore();
 
       if (G.joy.active) {

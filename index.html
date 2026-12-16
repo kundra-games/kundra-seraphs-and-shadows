@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -15,7 +15,7 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    /* --- TELA 1: SPLASH SCREEN INICIAL --- */
+    /* --- TELA 1: CAPA INICIAL --- */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -72,107 +72,148 @@
       text-shadow: 0 1px 4px #000;
     }
 
-    /* --- TELA 2: SELEÇÃO DE CLASSES --- */
+    /* --- TELA 2: SANTUÁRIO DE SELEÇÃO --- */
     .select-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 25%, #241142 0%, #090612 78%);
+      background: #07050d url('./fundo-selecao.jpg') no-repeat center center;
+      background-size: 100% 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 14px 20px;
+      padding: 14px 12px 16px;
       z-index: 5;
-      overflow-y: auto;
     }
-    .select-header { text-align: center; }
-    .select-header h2 {
-      font-size: 20px;
-      letter-spacing: 2.5px;
-      color: #fde047;
-      text-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
-    }
-    .select-header p { font-size: 11px; color: #c084fc; letter-spacing: 1.5px; margin-top: 2px; }
-
-    .hero-card {
+    .top-banner {
       width: 100%;
-      max-width: 400px;
-      background: rgba(16, 10, 30, 0.9);
-      border: 1.5px solid #7e22ce;
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 0 24px rgba(126, 34, 206, 0.35);
+      max-width: 410px;
       text-align: center;
+      background: linear-gradient(180deg, rgba(10, 6, 22, 0.88) 0%, rgba(10, 6, 22, 0.55) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 8px 10px;
+      backdrop-filter: blur(2px);
+      z-index: 3;
     }
-    .portrait-box {
-      width: 165px;
-      height: 165px;
-      margin: 0 auto 10px;
-      border-radius: 12px;
-      border: 2px solid #f59e0b;
-      background: radial-gradient(circle, #311068 0%, #090612 85%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .portrait-box img { width: 100%; height: 100%; object-fit: contain; transition: filter 0.3s; }
-    .portrait-box.locked img { filter: brightness(0.18) contrast(1.3); }
-    .lock-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(9, 6, 18, 0.65);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #f87171;
+    .top-banner h2 {
+      font-size: 18px;
       font-weight: 900;
-      font-size: 13px;
+      letter-spacing: 2px;
+      color: #fde047;
+      text-shadow: 0 2px 6px #000;
+    }
+    .top-banner .evo-line {
+      font-size: 11px;
+      color: #38bdf8;
+      font-weight: 700;
       letter-spacing: 1px;
     }
-    .hero-name { font-size: 20px; font-weight: 900; color: #fde047; }
-    .hero-evo { font-size: 11px; color: #38bdf8; margin-bottom: 8px; }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 9px 10px;
+
+    .pedestal-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4vh;
+      z-index: 2;
+    }
+    canvas#heroCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .lock-badge {
+      position: absolute;
+      top: 22%;
+      background: rgba(15, 6, 28, 0.9);
+      border: 1.5px solid #ef4444;
+      color: #fca5a5;
+      padding: 8px 14px;
       border-radius: 8px;
       font-size: 12px;
-      text-align: left;
-      margin-bottom: 8px;
-    }
-    .stats-grid span { color: #c084fc; font-weight: bold; }
-    .hero-desc { font-size: 12px; color: #cbd5e1; line-height: 1.4; }
-
-    .secret-notice {
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 8px;
-      background: rgba(127, 29, 29, 0.35);
-      border: 1px solid #ef4444;
-      color: #fecaca;
-      font-size: 11.5px;
-      line-height: 1.45;
-      text-align: left;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
       display: none;
     }
+
+    .bottom-dock {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(180deg, rgba(14, 9, 28, 0.90) 0%, rgba(7, 4, 15, 0.97) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.85);
+      z-index: 3;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(126, 34, 206, 0.45);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+      margin-bottom: 7px;
+    }
+    .stats-bar b { display: block; color: #c084fc; font-size: 9.5px; letter-spacing: 0.5px; }
+    .stats-bar span { color: #fde047; font-weight: 900; font-size: 13px; }
+
+    .lore-box {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.35;
+      text-align: center;
+      margin-bottom: 8px;
+      min-height: 32px;
+    }
+    .secret-alert {
+      background: rgba(127, 29, 29, 0.45);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .sub-variant-row {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .variant-btn {
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #7e22ce;
+      background: #180d2c;
+      color: #e9d5ff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .variant-btn.active { border-color: #f59e0b; background: #3b0764; color: #fde047; }
 
     .tabs-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      width: 100%;
-      max-width: 400px;
+      gap: 5px;
+      margin-bottom: 8px;
     }
     .class-tab {
-      background: #150c26;
-      border: 1px solid #4c1d95;
+      background: #140b24;
+      border: 1px solid #581c87;
       color: #cbd5e1;
-      padding: 10px 4px;
+      padding: 9px 2px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 800;
@@ -180,28 +221,42 @@
     }
     .class-tab.active {
       border-color: #f59e0b;
-      background: #2e1065;
+      background: linear-gradient(180deg, #3b0764 0%, #1e0836 100%);
       color: #fde047;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
     }
-    .class-tab.secret-tab { border-color: #7f1d1d; color: #fca5a5; }
-    .class-tab.secret-tab.active { border-color: #ef4444; background: #450a0a; color: #fef2f2; }
+    .class-tab.secret-tab { border-color: #991b1b; color: #fca5a5; }
+    .class-tab.secret-tab.active { border-color: #ef4444; background: #450a0a; color: #fff; }
 
-    .btn-enter-world {
-      width: 100%;
-      max-width: 400px;
-      padding: 15px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45);
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 7px;
+    }
+    .btn-preview {
+      padding: 13px 6px;
+      border-radius: 9px;
+      border: 1.5px solid #a855f7;
+      background: rgba(46, 16, 101, 0.85);
+      color: #f3e8ff;
+      font-size: 11.5px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .btn-enter-world.disabled {
+    .btn-enter {
+      padding: 13px 10px;
+      border: 1.5px solid #fde047;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+    }
+    .btn-enter.disabled {
+      border-color: #52525b;
       background: #27272a;
       color: #71717a;
       box-shadow: none;
@@ -216,47 +271,57 @@
     <canvas id="fx"></canvas>
     <div class="start-wrap">
       <button class="btn-start" onclick="abrirSelecao()">INICIAR JORNADA</button>
-      <div class="version-tag">KUNDRA GAMES • v0.1</div>
+      <div class="version-tag">KUNDRA GAMES • v0.2</div>
     </div>
   </div>
 
-  <!-- TELA 2: SELEÇÃO DE PERSONAGENS -->
+  <!-- TELA 2: SANTUÁRIO DE SELEÇÃO -->
   <div class="select-screen" id="selectScreen">
-    <div class="select-header">
-      <h2>ESCOLHA SEU HERÓI</h2>
-      <p>SERAPHS &amp; SHADOWS</p>
+    <div class="top-banner">
+      <h2 id="heroName">ABYSSAL KNIGHT</h2>
+      <div class="evo-line" id="heroEvo">Evolução: Chaos Knight</div>
     </div>
 
-    <div class="hero-card">
-      <div class="portrait-box" id="portraitBox"></div>
-      <div class="hero-name" id="heroName">Abyssal Knight</div>
-      <div class="hero-evo" id="heroEvo">Evolução: Chaos Knight</div>
-      <div class="stats-grid" id="heroStats"></div>
-      <div class="hero-desc" id="heroDesc"></div>
-      <div class="secret-notice" id="secretNotice">
-        <strong>🔒 CLASSE SECRETA BLOQUEADA</strong><br>
-        Descubra a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para conquistar a Relíquia Suprema e despertar o <b>Dreadlord</b>!
+    <div class="pedestal-stage">
+      <canvas id="heroCanvas"></canvas>
+      <div class="lock-badge" id="lockBadge">🔒 MISSÃO SECRETA</div>
+    </div>
+
+    <div class="bottom-dock">
+      <div class="stats-bar" id="heroStats"></div>
+      <div class="lore-box" id="heroDesc"></div>
+
+      <div class="secret-alert" id="secretAlert">
+        <b>🔒 CLASSE SECRETA BLOQUEADA:</b> Encontre a <b>Passagem Oculta nas Ruínas Submersas</b> e derrote o <b>Guardião Abissal</b> para conquistar a Relíquia Suprema e despertar o <b>Dreadlord</b>!
+      </div>
+
+      <div class="sub-variant-row" id="variantRow">
+        <button class="variant-btn active" id="varBlade" onclick="trocarVarianteDreadlord('blade')">⚔️ Lâmina Carmesim</button>
+        <button class="variant-btn" id="varStaff" onclick="trocarVarianteDreadlord('staff')">🔮 Arconte do Vazio</button>
+      </div>
+
+      <div class="tabs-row">
+        <button class="class-tab active" onclick="selecionarClasse(0, this)">Knight</button>
+        <button class="class-tab" onclick="selecionarClasse(1, this)">Weaver</button>
+        <button class="class-tab" onclick="selecionarClasse(2, this)">Huntress</button>
+        <button class="class-tab secret-tab" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-preview" onclick="dispararAtaque()">⚔️ GOLPE</button>
+        <button class="btn-enter" id="btnEnter" onclick="entrarNoMundo()">ENTRAR NO MUNDO</button>
       </div>
     </div>
-
-    <div class="tabs-row">
-      <button class="class-tab active" onclick="selecionarClasse(0, this)">Knight</button>
-      <button class="class-tab" onclick="selecionarClasse(1, this)">Weaver</button>
-      <button class="class-tab" onclick="selecionarClasse(2, this)">Huntress</button>
-      <button class="class-tab secret-tab" onclick="selecionarClasse(3, this)">🔒 Dreadlord</button>
-    </div>
-
-    <button class="btn-enter-world" id="btnEnterWorld" onclick="entrarNoMundo()">ENTRAR NO MUNDO</button>
   </div>
 
   <script>
     const c = document.getElementById('fx');
     const ctx = c.getContext('2d');
-    function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
-    window.addEventListener('resize', resize);
-    resize();
+    function resizeSplash() { c.width = window.innerWidth; c.height = window.innerHeight; }
+    window.addEventListener('resize', resizeSplash);
+    resizeSplash();
 
-    const sparks = Array.from({ length: 36 }, (_, i) => ({
+    const sparks = Array.from({ length: 34 }, (_, i) => ({
       x: Math.random() * c.width,
       y: Math.random() * c.height,
       r: 1 + Math.random() * 2.1,
@@ -266,27 +331,8 @@
       a: 0.3 + Math.random() * 0.65
     }));
 
-    function drawGemPulse(t) {
-      const w = c.width, h = c.height;
-      const gemX = w * 0.50, gemY = h * 0.415;
-      const slowPulse = 0.5 + 0.5 * Math.sin(t * 0.0014);
-      const gemRadius = (w * 0.085) + slowPulse * (w * 0.055);
-      ctx.save();
-      const gemGrad = ctx.createRadialGradient(gemX, gemY, 2, gemX, gemY, gemRadius);
-      gemGrad.addColorStop(0, `rgba(255, 225, 255, ${0.45 + slowPulse * 0.40})`);
-      gemGrad.addColorStop(0.35, `rgba(232, 121, 249, ${0.28 + slowPulse * 0.32})`);
-      gemGrad.addColorStop(0.7, `rgba(168, 85, 247, ${0.12 + slowPulse * 0.16})`);
-      gemGrad.addColorStop(1, 'rgba(168, 85, 247, 0)');
-      ctx.globalCompositeOperation = 'screen';
-      ctx.fillStyle = gemGrad;
-      ctx.beginPath();
-      ctx.arc(gemX, gemY, gemRadius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
     let splashActive = true;
-    function loop(t) {
+    function loopSplash(t) {
       if (!splashActive) return;
       ctx.clearRect(0, 0, c.width, c.height);
       for (const s of sparks) {
@@ -295,25 +341,98 @@
         ctx.fillStyle = s.gold ? `rgba(253, 224, 71, ${s.a})` : `rgba(192, 132, 252, ${s.a})`;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
-      drawGemPulse(t);
-      requestAnimationFrame(loop);
+      const w = c.width, h = c.height;
+      const gemX = w * 0.50, gemY = h * 0.415;
+      const slowPulse = 0.5 + 0.5 * Math.sin(t * 0.0014);
+      const gemRadius = (w * 0.085) + slowPulse * (w * 0.055);
+      ctx.save();
+      const gemGrad = ctx.createRadialGradient(gemX, gemY, 2, gemX, gemY, gemRadius);
+      gemGrad.addColorStop(0, `rgba(255, 225, 255, ${0.45 + slowPulse * 0.40})`);
+      gemGrad.addColorStop(0.35, `rgba(232, 121, 249, ${0.28 + slowPulse * 0.32})`);
+      gemGrad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = gemGrad;
+      ctx.beginPath(); ctx.arc(gemX, gemY, gemRadius, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      requestAnimationFrame(loopSplash);
     }
-    requestAnimationFrame(loop);
+    requestAnimationFrame(loopSplash);
 
     function abrirSelecao() {
       document.getElementById('splashScreen').classList.add('hidden');
       setTimeout(() => { splashActive = false; }, 500);
+      resizeHero();
+      dispararAtaque();
     }
 
-    const dreadlordDesbloqueado = localStorage.getItem('kundra_dreadlord_unlocked') === '1';
+    const hc = document.getElementById('heroCanvas');
+    const hctx = hc.getContext('2d');
+    function resizeHero() {
+      const rect = hc.parentElement.getBoundingClientRect();
+      hc.width = rect.width || window.innerWidth;
+      hc.height = rect.height || window.innerHeight * 0.55;
+    }
+    window.addEventListener('resize', resizeHero);
+    resizeHero();
+
+    const dreadlordUnlocked = localStorage.getItem('kundra_dreadlord_unlocked') === '1';
     let classeAtual = 0;
+    let dreadlordVariant = 'blade';
+    let attackTimer = 0;
+    const spriteCache = {};
 
     const CLASSES = [
-        { name: 'Abyssal Knight', evo: 'Evolução: Chaos Knight', str: 28, agi: 20, vit: 25, ene: 10, img: 'knight.png', icon: '⚔️', locked: false, desc: 'Guerreiro implacável de combate corpo a corpo, mestre em golpes giratórios e armaduras pesadas.' },
-      { name: 'Shadow Weaver', evo: 'Evolução: Soul Reaper', str: 12, agi: 18, vit: 15, ene: 35, img: 'weaver.png', icon: '🔮', locked: false, desc: 'Conjurador das artes sombrias e invocações espirituais que devastam hordas à distância.' },
-      { name: 'Sylvan Huntress', evo: 'Evolução: Seraphic Archer', str: 18, agi: 32, vit: 18, ene: 15, img: 'huntress.png', icon: '🏹', locked: false, desc: 'Guardiã élfica de precisão mortal, combinando disparos múltiplos com bênçãos celestiais.' },
-      { name: 'Dreadlord', evo: 'Classe Híbrida Lendária', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord.png', icon: '👑', locked: !dreadlordDesbloqueado, desc: 'Lorde híbrido que domina tanto a lâmina pesada quanto a magia abissal proibida.' }
+      { id: 'knight', name: 'ABYSSAL KNIGHT', evo: 'Evolução: Chaos Knight', str: 28, agi: 20, vit: 25, ene: 10, img: 'knight.jpg', color: '#ef4444', locked: false, desc: 'Guerreiro de linha de frente especialista em cortes giratórios e armaduras pesadas.' },
+      { id: 'weaver', name: 'SHADOW WEAVER', evo: 'Evolução: Soul Reaper', str: 12, agi: 18, vit: 15, ene: 35, img: 'weaver.jpg', color: '#a855f7', locked: false, desc: 'Mestre das artes sombrias e invocações espectrais de longo alcance.' },
+      { id: 'huntress', name: 'SYLVAN HUNTRESS', evo: 'Evolução: Seraphic Archer', str: 18, agi: 32, vit: 18, ene: 15, img: 'huntress.jpg', color: '#22d3ee', locked: false, desc: 'Arqueira élfica ágil com disparos múltiplos e bênçãos celestiais.' },
+      { id: 'dreadlord', name: 'DREADLORD', evo: 'Classe Híbrida Secreta (Espada ou Cajado)', str: 26, agi: 24, vit: 22, ene: 26, img: 'dreadlord-blade.jpg', color: '#f43f5e', locked: !dreadlordUnlocked, desc: 'Lorde híbrido que domina tanto a lâmina flamejante quanto a magia abissal proibida.' }
     ];
+
+    function getCutoutSprite(src) {
+      if (spriteCache[src]) return spriteCache[src];
+      const entry = { ready: false, canvas: null };
+      spriteCache[src] = entry;
+      const img = new Image();
+      img.onload = () => {
+        const off = document.createElement('canvas');
+        off.width = img.width;
+        off.height = img.height;
+        const octx = off.getContext('2d');
+        octx.drawImage(img, 0, 0);
+        const data = octx.getImageData(0, 0, off.width, off.height);
+        const px = data.data;
+        for (let i = 0; i < px.length; i += 4) {
+          const r = px[i], g = px[i + 1], b = px[i + 2];
+          if (r > 238 && g > 238 && b > 238) {
+            px[i + 3] = 0;
+          } else if (r > 215 && g > 215 && b > 215) {
+            const avg = (r + g + b) / 3;
+            px[i + 3] = Math.round(((238 - avg) / 23) * 255);
+          }
+        }
+        octx.putImageData(data, 0, 0);
+        entry.canvas = off;
+        entry.ready = true;
+      };
+      img.src = src;
+      return entry;
+    }
+
+    CLASSES.forEach(cl => getCutoutSprite(cl.img));
+    getCutoutSprite('dreadlord-staff.jpg');
+
+    function dispararAtaque() {
+      attackTimer = 1.0;
+    }
+
+    function trocarVarianteDreadlord(tipo) {
+      dreadlordVariant = tipo;
+      document.getElementById('varBlade').classList.toggle('active', tipo === 'blade');
+      document.getElementById('varStaff').classList.toggle('active', tipo === 'staff');
+      CLASSES[3].img = tipo === 'blade' ? 'dreadlord-blade.jpg' : 'dreadlord-staff.jpg';
+      CLASSES[3].color = tipo === 'blade' ? '#f43f5e' : '#38bdf8';
+      dispararAtaque();
+    }
 
     function selecionarClasse(idx, btn) {
       classeAtual = idx;
@@ -325,45 +444,124 @@
       document.getElementById('heroEvo').textContent = h.evo;
       document.getElementById('heroDesc').textContent = h.desc;
       document.getElementById('heroStats').innerHTML =
-        `<div><span>FORÇA:</span> ${h.str}</div><div><span>AGILIDADE:</span> ${h.agi}</div>` +
-        `<div><span>VITALIDADE:</span> ${h.vit}</div><div><span>ENERGIA:</span> ${h.ene}</div>`;
+        `<div><b>FORÇA</b><span>${h.str}</span></div>` +
+        `<div><b>AGILIDADE</b><span>${h.agi}</span></div>` +
+        `<div><b>VITALIDADE</b><span>${h.vit}</span></div>` +
+        `<div><b>ENERGIA</b><span>${h.ene}</span></div>`;
 
-      const box = document.getElementById('portraitBox');
-      box.classList.toggle('locked', h.locked);
+      const isDreadlord = idx === 3;
+      document.getElementById('variantRow').style.display = isDreadlord ? 'grid' : 'none';
+      document.getElementById('secretAlert').style.display = h.locked ? 'block' : 'none';
+      document.getElementById('lockBadge').style.display = h.locked ? 'block' : 'none';
 
-      const notice = document.getElementById('secretNotice');
-      const enterBtn = document.getElementById('btnEnterWorld');
-
+      const enterBtn = document.getElementById('btnEnter');
       if (h.locked) {
-        notice.style.display = 'block';
         enterBtn.classList.add('disabled');
-        enterBtn.textContent = '🔒 CLASSE BLOQUEADA';
+        enterBtn.textContent = '🔒 BLOQUEADO';
       } else {
-        notice.style.display = 'none';
         enterBtn.classList.remove('disabled');
         enterBtn.textContent = 'ENTRAR NO MUNDO';
       }
 
-      const img = new Image();
-      img.onload = () => {
-        box.innerHTML = `<img src="${h.img}" alt="${h.name}">` +
-          (h.locked ? `<div class="lock-overlay">🔒<br>MISSÃO SECRETA</div>` : '');
-      };
-      img.onerror = () => {
-        box.innerHTML = `<div style="font-size:48px;">${h.locked ? '🔒' : h.icon}</div>` +
-          `<div style="position:absolute;bottom:8px;font-size:10px;color:#fde047;">Suba <b>${h.img}</b> no GitHub</div>`;
-      };
-      img.src = h.img;
+      dispararAtaque();
     }
+
+    function loopHero(t) {
+      const w = hc.width, h = hc.height;
+      hctx.clearRect(0, 0, w, h);
+
+      const cl = CLASSES[classeAtual];
+      const sp = getCutoutSprite(cl.img);
+
+      const idleBob = Math.sin(t * 0.004) * 3.5;
+      let lungeX = 0, lungeY = 0, tilt = 0;
+      if (attackTimer > 0) {
+        const p = Math.sin((1 - attackTimer) * Math.PI);
+        lungeX = p * 22;
+        lungeY = -p * 12;
+        tilt = p * 0.09;
+        attackTimer = Math.max(0, attackTimer - 0.028);
+      }
+
+      const footX = w * 0.5 + lungeX;
+      const footY = h * 0.91 + lungeY;
+
+      hctx.save();
+      hctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+      hctx.beginPath();
+      hctx.ellipse(footX, h * 0.915, w * 0.16, 10, 0, 0, Math.PI * 2);
+      hctx.fill();
+
+      const auraGrad = hctx.createRadialGradient(footX, h * 0.91, 4, footX, h * 0.91, w * 0.25);
+      auraGrad.addColorStop(0, cl.color + '55');
+      auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      hctx.fillStyle = auraGrad;
+      hctx.beginPath();
+      hctx.ellipse(footX, h * 0.915, w * 0.25, 16, 0, 0, Math.PI * 2);
+      hctx.fill();
+      hctx.restore();
+
+      if (sp.ready && sp.canvas) {
+        const spriteH = h * (cl.id === 'dreadlord' ? 0.88 : 0.80);
+        const spriteW = spriteH * (sp.canvas.width / sp.canvas.height);
+        hctx.save();
+        hctx.translate(footX, footY + idleBob);
+        hctx.rotate(tilt);
+        if (cl.locked) {
+          hctx.filter = 'brightness(0.14) contrast(1.4) drop-shadow(0 0 10px rgba(239,68,68,0.65))';
+        } else {
+          hctx.filter = `drop-shadow(0 0 12px ${cl.color}66)`;
+        }
+        hctx.drawImage(sp.canvas, -spriteW * 0.5, -spriteH, spriteW, spriteH);
+        hctx.restore();
+      }
+
+      if (attackTimer > 0.05) {
+        const p = 1 - attackTimer;
+        hctx.save();
+        hctx.globalCompositeOperation = 'screen';
+        if (cl.id === 'knight' || (cl.id === 'dreadlord' && dreadlordVariant === 'blade')) {
+          hctx.strokeStyle = cl.color;
+          hctx.lineWidth = 8 * attackTimer;
+          hctx.shadowColor = cl.color;
+          hctx.shadowBlur = 18;
+          hctx.beginPath();
+          hctx.arc(footX + 10, footY - h * 0.42, w * 0.26, -0.9 + p * 0.6, 0.7 + p * 0.6);
+          hctx.stroke();
+        } else if (cl.id === 'huntress') {
+          for (let k = -1; k <= 1; k++) {
+            const ax = footX + 20 + p * (w * 0.35);
+            const ay = footY - h * 0.45 + k * (14 + p * 18);
+            hctx.strokeStyle = '#22d3ee';
+            hctx.lineWidth = 3.5 * attackTimer;
+            hctx.beginPath();
+            hctx.moveTo(ax - 28, ay - k * 4);
+            hctx.lineTo(ax, ay);
+            hctx.stroke();
+          }
+        } else {
+          const orbR = 14 + p * (w * 0.24);
+          hctx.strokeStyle = cl.color;
+          hctx.lineWidth = 5 * attackTimer;
+          hctx.beginPath();
+          hctx.arc(footX, footY - h * 0.45, orbR, 0, Math.PI * 2);
+          hctx.stroke();
+        }
+        hctx.restore();
+      }
+
+      requestAnimationFrame(loopHero);
+    }
+    requestAnimationFrame(loopHero);
 
     function entrarNoMundo() {
       const h = CLASSES[classeAtual];
       if (h.locked) return;
-      alert(`Herói selecionado: ${h.name}!\nPróximo passo: Arena 2.5D com globos de Vida/Mana e monstros.`);
+      alert(`Herói escolhido: ${h.name}!
+Próximo passo: Criar o primeiro mapa 2D com os Globos de Vida/Mana e monstros!`);
     }
 
     selecionarClasse(0);
   </script>
 </body>
 </html>
-
